@@ -1217,6 +1217,13 @@
       const num = v.sizeKey === 'num' ? parseInt((v.size || '').replace(/[^0-9]/g, ''), 10) || 0 : 0;
       return base * 1000 + num;
     }
+    function singularize(w) {
+      return (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) ? w.slice(0, -1) : w;
+    }
+    const SEARCH_ALIASES = { tnf: 'north face', northface: 'north face', ck: 'calvin klein' };
+    function normText(text) {
+      return text.toLowerCase().split(/\s+/).filter(Boolean).map(w => SEARCH_ALIASES[w] || singularize(w)).join(' ');
+    }
     const CATALOG_GROUPS = (() => {
       const map = new Map();
       CATALOG_ITEMS.forEach(item => {
@@ -1235,7 +1242,7 @@
         g.variants.sort((a, b) => sizeRank(a) - sizeRank(b) || (a.colour || '').localeCompare(b.colour || ''));
         g.sizes = [...new Set(g.variants.map(v => v.sizeKey))];
         g.colours = [...new Set(g.variants.map(v => v.colour).filter(Boolean))];
-        g._hay = (g.brand + ' ' + g.name + ' ' + g.type + ' ' + g.colours.join(' ') + ' ' + g.variants.map(v => v.size).join(' ') + ' ' + g.deptLabel).toLowerCase();
+        g._hay = normText(g.brand + ' ' + g.name + ' ' + g.type + ' ' + g.colours.join(' ') + ' ' + g.variants.map(v => v.size).join(' ') + ' ' + g.deptLabel + ' ' + [...new Set(g.variants.map(v => v.initials).filter(Boolean))].join(' '));
       });
       return groups;
     })();
@@ -1248,7 +1255,7 @@
 
     function getFilteredCatalog() {
       const rawQ = catQuery.trim().toLowerCase().replace(/\blazy\b/g, 'lounge');
-      const words = rawQ.split(/\s+/).filter(Boolean);
+      const words = normText(rawQ).split(/\s+/).filter(Boolean);
       const freq = {};
       words.forEach(w => {
         freq[w] = CATALOG_GROUPS.filter(g => g._hay.includes(w)).length || 1;
@@ -1545,7 +1552,8 @@
     catUnder75Btn.addEventListener('click', () => setCatUnder75(!catUnder75));
     catSearchEl.addEventListener('input', (e) => {
       catQuery = e.target.value;
-      renderCatalog();
+      if (catQuery.trim() && catShow === 'featured') setCatShow('all');
+      else renderCatalog();
     });
     document.getElementById('catalog-reset-btn').addEventListener('click', () => {
       catSort = 'featured';
