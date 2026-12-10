@@ -408,7 +408,7 @@
             <button type="button" data-show="all" aria-pressed="false" class="filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">Shop all</button>
           </div>
 
-          <button type="button" id="catalog-filters-toggle" aria-expanded="true" class="lg:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-full bg-[#1a1918] text-white text-sm font-semibold">
+          <button type="button" id="catalog-filters-toggle" aria-expanded="false" class="lg:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-full bg-[#1a1918] text-white text-sm font-semibold">
             <span>Filters</span>
             <span class="flex items-center gap-2">
               <span id="catalog-filters-active" class="hidden px-2 py-0.5 rounded-full bg-[#b91c1c] text-white text-xs font-semibold"></span>
@@ -416,7 +416,7 @@
             </span>
           </button>
 
-          <div id="catalog-filters-extra" class="space-y-4">
+          <div id="catalog-filters-extra" class="hidden lg:block space-y-4">
           <div id="type-filter-row" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter catalog by item type">
             <span class="text-xs font-medium text-[#78716c] mr-1">Type:</span>
           </div>
