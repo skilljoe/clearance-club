@@ -208,6 +208,164 @@
     .animate-shake {
       animation: shake 0.32s ease-in-out;
     }
+
+    /* Mobile & compact card layout polish */
+    .cc-card-media {
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+      border-bottom: 1px solid #efe9e0;
+      padding: 30px 10px 10px;
+    }
+    .cc-card-body {
+      padding: 12px;
+    }
+    .cc-badge-off {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      border-radius: 9999px;
+      background-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(26, 25, 24, 0.12);
+      pointer-events: none;
+    }
+    .cc-view-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      z-index: 2;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.25;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid rgba(26, 25, 24, 0.08);
+      box-shadow: 0 1px 4px rgba(26, 25, 24, 0.08);
+      pointer-events: none;
+    }
+    .cc-view-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid rgba(26, 25, 24, 0.1);
+      box-shadow: 0 2px 6px rgba(26, 25, 24, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+    }
+    .cc-view-prev { left: 4px; }
+    .cc-view-next { right: 4px; }
+    .cc-card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 12px 12px;
+    }
+    .cc-btn-bag {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .cc-btn-claim {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      border-radius: 9999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background-color: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .cc-btn-claim:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg-canvas);
+    }
+    @media (min-width: 640px) {
+      .cc-card-media { padding: 14px; }
+      .cc-card-body { padding: 22px; }
+      .cc-view-arrow { width: 32px; height: 32px; font-size: 18px; }
+      .cc-view-prev { left: 8px; }
+      .cc-view-next { right: 8px; }
+      .cc-card-actions {
+        flex-direction: row;
+        gap: 10px;
+        padding: 0 22px 22px;
+      }
+      .cc-btn-bag {
+        flex: 1;
+        width: auto;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .cc-btn-claim {
+        flex: 1;
+        width: auto;
+        padding: 10px 12px;
+        font-size: 14px;
+        border-width: 1.5px;
+        border-color: var(--ink);
+      }
+      #catalog-grid.compact .cc-card-media,
+      #product-grid.compact .cc-card-media { padding: 30px 10px 10px; }
+      #catalog-grid.compact .cc-card-body,
+      #product-grid.compact .cc-card-body { padding: 12px; }
+      #catalog-grid.compact .cc-card-actions,
+      #product-grid.compact .cc-card-actions {
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 12px 12px;
+      }
+      #catalog-grid.compact .cc-btn-bag,
+      #product-grid.compact .cc-btn-bag {
+        width: 100%;
+        padding: 9px 10px;
+        font-size: 12.5px;
+      }
+      #catalog-grid.compact .cc-btn-claim,
+      #product-grid.compact .cc-btn-claim {
+        width: 100%;
+        padding: 7px 10px;
+        font-size: 12px;
+        border-width: 1px;
+        border-color: var(--line-strong);
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-red-800 selection:text-white">
@@ -1434,19 +1592,16 @@
     function viewMediaHtml(it, alt) {
       const views = viewsOf(it);
       if (!views.length) return '';
-      const dots = views.length > 1
-        ? `<div data-view-dots class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5" aria-hidden="true">${views.map((_, i) => `<span data-dot="${i}" class="block w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-[#1a1918]' : 'bg-[#1a1918]/25'}"></span>`).join('')}</div>`
-        : '';
       const badge = views.length > 1
-        ? `<span data-view-badge class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/95 text-[#1a1918] text-[11px] font-semibold shadow-sm">1/${views.length}</span>`
+        ? `<span data-view-badge class="cc-view-badge">1/${views.length}</span>`
         : '';
       const arrows = views.length > 1
-        ? `<button type="button" data-view-arrow="-1" aria-label="Previous photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none">&lsaquo;</button><button type="button" data-view-arrow="1" aria-label="Next photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none">&rsaquo;</button>`
+        ? `<button type="button" data-view-arrow="-1" aria-label="Previous photo" class="cc-view-arrow cc-view-prev">&lsaquo;</button><button type="button" data-view-arrow="1" aria-label="Next photo" class="cc-view-arrow cc-view-next">&rsaquo;</button>`
         : '';
       const extra = views.length > 1
         ? ` data-views='${escAttr(JSON.stringify(views))}' data-view-idx="0" data-qv-id="${escAttr(it.id)}" title="Tap to view larger" style="cursor:pointer"`
         : ` data-qv-id="${escAttr(it.id)}" title="Tap to view larger" style="cursor:pointer"`;
-      return `<div class="relative"><img src="${views[0]}" alt="${escAttr(alt)}" class="w-full h-auto aspect-[4/3] object-contain" loading="lazy"${extra} />${dots}${badge}${arrows}</div>`;
+      return `<div class="relative"><img src="${views[0]}" alt="${escAttr(alt)}" class="w-full h-auto aspect-[4/3] object-contain" loading="lazy"${extra} />${badge}${arrows}</div>`;
     }
 
     // Switch a card photo to a given view index (wraps), keeping its dots
@@ -1559,40 +1714,34 @@
             const active = v.id === sel.id;
             return `<button type="button" data-hero-size="${item.id}" data-variant-id="${v.id}" aria-pressed="${active}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'}">${sizeShort(v)}</button>`;
           }).join('')}</div>` : '';
+      const heroMeta = [sel.size, sel.colour, sel.qty > 1 ? `${sel.qty} available` : null].filter(Boolean).join(' · ');
       return `
         <article data-item-id="${item.id}" class="editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="relative overflow-hidden bg-white border-b border-[#efe9e0] p-3">
+            <div class="cc-card-media">
               ${viewMediaHtml(sel, sel.deptLabel + ' ' + sel.brand + ' ' + sel.name)}
-              <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-[#1a1918] rounded-full shadow-sm">
-                  ${sel.deptLabel}
-                </span>
-                <span class="px-2.5 py-1 text-[11px] font-semibold bg-[#1a1918]/90 text-[#faf7f2] rounded-full">
-                  ${sel.size}
-                </span>
-                ${pct > 0 ? `<span class="px-2.5 py-1 text-[11px] font-semibold bg-[#b91c1c] text-white rounded-full">${pct}% off</span>` : ''}
-                ${sel.condition === 'used' ? `<span class="px-2.5 py-1 text-[11px] font-semibold bg-[#78716c] text-white rounded-full">Used, good condition</span>` : ''}
-              </div>
+              ${pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : ''}
             </div>
 
-            <div class="p-5 sm:p-6">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78716c]">${item.brand}</div>
+            <div class="cc-card-body">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#78716c]">${item.brand} · ${sel.deptLabel}</div>
               <h3 class="font-serif-display text-xl font-bold text-[#1a1918] leading-snug mt-1">${item.name}</h3>
+              ${heroMeta ? `<p class="text-xs text-[#57534e] mt-1">${heroMeta}</p>` : ''}
+              ${sel.condition === 'used' ? `<div class="mt-1.5"><span class="inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#f2ece3] text-[#57534e] rounded-full">Used, good condition</span></div>` : ''}
               ${sizePills}
 
-              <div class="flex items-baseline gap-2.5 mt-3.5">
+              <div class="flex items-baseline gap-2.5 mt-3">
                 <span class="text-2xl font-bold text-[#b91c1c]">${fmtMoney(sel.price)}</span>
                 ${sel.retail ? `<span class="text-sm line-through text-[#78716c]">${fmtMoney(sel.retail)}</span>` : ''}
               </div>
             </div>
           </div>
 
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
-            <button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" data-bag-max="${sel.qty || 1}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+          <div class="cc-card-actions">
+            <button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" data-bag-max="${sel.qty || 1}" class="btn-crimson cc-btn-bag">
               ${bagLabel(sel.id, sizeShort(sel))}
             </button>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
               Claim this
             </a>
           </div>
@@ -1800,39 +1949,31 @@
       return `
         <article data-group-key="${g.key}" class="editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="relative overflow-hidden bg-white border-b border-[#efe9e0] p-3">
+            <div class="cc-card-media">
               ${media}
-              <div class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-[#1a1918] rounded-full shadow-sm">
-                  ${item.deptLabel}
-                </span>
-                <span class="px-2.5 py-1 text-[11px] font-semibold bg-[#1a1918]/90 text-[#faf7f2] rounded-full">
-                  ${item.size}
-                </span>
-                ${pct > 0 ? `<span class="px-2.5 py-1 text-[11px] font-semibold bg-[#b91c1c] text-white rounded-full">${pct}% off</span>` : ''}
-                ${item.condition === 'used' ? `<span class="px-2.5 py-1 text-[11px] font-semibold bg-[#78716c] text-white rounded-full">Used, good condition</span>` : ''}
-              </div>
+              ${pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : ''}
             </div>
 
-            <div class="p-5 sm:p-6">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78716c]">${item.brand}</div>
+            <div class="cc-card-body">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#78716c]">${item.brand} · ${item.deptLabel}</div>
               <h3 class="font-serif-display text-xl font-bold text-[#1a1918] leading-snug mt-1">${item.name}</h3>
-              <p class="text-xs text-[#57534e] mt-1.5">${meta}</p>
+              <p class="text-xs text-[#57534e] mt-1">${meta}</p>
+              ${item.condition === 'used' ? `<div class="mt-1.5"><span class="inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#f2ece3] text-[#57534e] rounded-full">Used, good condition</span></div>` : ''}
               ${sizePills}
               ${colourPills}
 
-              <div class="flex items-baseline gap-2.5 mt-3.5">
+              <div class="flex items-baseline gap-2.5 mt-3">
                 <span class="text-2xl font-bold text-[#b91c1c]">${fmtMoney(item.price)}</span>
                 ${item.retail ? `<span class="text-sm line-through text-[#78716c]">${fmtMoney(item.retail)}</span>` : ''}
               </div>
             </div>
           </div>
 
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
-            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" data-bag-max="${item.qty || 1}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+          <div class="cc-card-actions">
+            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" data-bag-max="${item.qty || 1}" class="btn-crimson cc-btn-bag">
               ${bagLabel(item.id, sizeShort(item))}
             </button>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
               Claim this
             </a>
           </div>
