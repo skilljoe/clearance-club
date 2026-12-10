@@ -1372,7 +1372,16 @@
     catShowButtons.forEach(btn => btn.addEventListener('click', () => setCatShow(btn.getAttribute('data-show'))));
     viewCompactBtn.addEventListener('click', () => setCatView('compact'));
     viewComfortBtn.addEventListener('click', () => setCatView('comfort'));
-    document.getElementById('browse-all-btn').addEventListener('click', () => setCatShow('all'));
+    document.getElementById('browse-all-btn').addEventListener('click', () => {
+      catSearchEl.value = '';
+      catQuery = '';
+      setCatUnder75(false);
+      setCatDept('all');
+      setCatCat('all');
+      setCatSize('all');
+      setCatType('all');
+      setCatShow('all');
+    });
     renderTypeChips();
     const FEATURED_COUNT = CATALOG_ITEMS.filter(i => FEATURED_KEYS.has(i.brand + '|' + i.name)).length;
     catShowButtons.forEach(btn => {
