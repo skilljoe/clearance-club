@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Clearance Club | Brand-Name Winter Overstock, Shop All | Brampton &amp; Toronto</title>
-  <meta name="description" content="Up to 53% off retail on brand-name winter overstock, new with tags. Shop the full rack, plus bundles. The North Face, Barbour, Levi's, Hunter, Lole &amp; Vince Camuto. Brampton pickup and free GTA delivery over $200." />
+  <title>The Clearance Club — Members-Only Brand-Name Overstock | Brampton &amp; GTA</title>
+  <meta name="description" content="Members-only store for brand-name winter overstock, up to 53% off retail. New with tags. Add to your bag and check out for Brampton pickup or GTA delivery, $15 flat, free over $200." />
   <meta name="keywords" content="Toronto winter jacket pop-up, Brampton clearance shop, The North Face Nuptse deal Toronto, Barbour jacket Brampton, GTA winter overstock, Shoppers World Brampton pop-up, The Clearance Club" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://clearanceclub.org/" />
@@ -187,9 +187,92 @@
       border: 2.5px solid #faf7f2;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
+
+    .gate-blur {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-red-800 selection:text-white">
+
+  <!-- =========================================================
+       MEMBERS-ONLY PASSWORD GATE
+       ========================================================= -->
+  <div id="password-gate" class="fixed inset-0 z-50 bg-[#faf7f2]/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white border border-[#e7dfd5] rounded-3xl p-7 sm:p-9 shadow-[0_24px_60px_rgba(26,25,24,0.12)] text-center">
+      <div class="flex justify-center mb-5">
+        <img src="images/badge_red.png" alt="The Clearance Club" class="w-16 h-16 rounded-full object-contain shadow-md" />
+      </div>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b91c1c] mb-2">Members-Only Store</p>
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold tracking-tight text-[#1a1918] mb-3">
+        The Clearance Club
+      </h1>
+      <p class="text-sm text-[#57534e] leading-relaxed mb-6">
+        Brand-name winter outerwear and essentials up to 53% off retail. Enter your member password to browse inventory and check out.
+      </p>
+
+      <form id="gate-form" class="space-y-3 text-left" novalidate>
+        <div>
+          <label for="gate-password" class="block text-xs font-semibold uppercase tracking-wider text-[#57534e] mb-1.5">
+            Access Password
+          </label>
+          <div class="relative">
+            <input
+              id="gate-password"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter password"
+              class="w-full px-4 py-3.5 pr-12 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-[#1a1918] text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#b91c1c] focus:border-[#b91c1c] focus:bg-white transition-all"
+            />
+            <button id="gate-password-toggle" type="button" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-full text-[#78716c] hover:text-[#1a1918] hover:bg-[#efe9e0] transition-colors">
+              <svg id="gate-eye-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <svg id="gate-eye-closed" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+            </button>
+          </div>
+          <p id="gate-error" class="hidden mt-1.5 text-xs font-medium text-[#b91c1c]">
+            Incorrect password. Check your invite message or request access below.
+          </p>
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white font-semibold text-sm tracking-wide shadow-sm transition-colors"
+        >
+          Enter Store
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#efe9e0] space-y-2.5">
+        <p class="text-xs text-[#78716c]">Don't have the password yet?</p>
+        <a
+          href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20can%20I%20get%20the%20password%20to%20shop%20the%20store%3F"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full border border-[#1a1918]/20 hover:border-[#1a1918] text-[#1a1918] text-xs font-semibold transition-colors"
+        >
+          Request Access on WhatsApp
+        </a>
+        <p class="text-[11px] text-[#78716c]">
+          Brampton pickup &middot; GTA delivery (free over $200) &middot; New with tags
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN STOREFRONT WRAPPER (BLURRED WHILE LOCKED)
+       ========================================================= -->
+  <div id="storefront-shell" class="min-h-screen flex flex-col">
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 border-b border-[#e7dfd5] bg-[#faf7f2]/95 backdrop-blur-md">
@@ -210,12 +293,33 @@
         <a href="#popup" class="hover:text-[#1a1918] transition-colors">Pop-Up</a>
       </nav>
 
+      <!-- Lock Store + Bag -->
+      <button
+        id="lock-store-btn"
+        type="button"
+        title="Lock store"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#e7dfd5] bg-white hover:border-[#1a1918]/40 text-xs font-medium text-[#57534e] transition-colors shrink-0"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>Lock</span>
+      </button>
+
+      <button
+        id="open-bag-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-[#e7dfd5] hover:border-[#1a1918] text-xs sm:text-sm font-semibold text-[#1a1918] transition-colors shrink-0"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="hidden sm:inline">Bag</span>
+        <span id="header-bag-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#b91c1c] text-white text-xs font-bold">0</span>
+      </button>
+
       <!-- Direct WhatsApp CTA -->
       <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20an%20item%20from%20the%20winter%20drop." target="_blank" rel="noopener noreferrer" class="btn-crimson inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold shrink-0">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
         </svg>
-        <span>Claim on WhatsApp</span>
+        <span class="hidden sm:inline">Claim on WhatsApp</span>
       </a>
     </div>
   </header>
@@ -236,7 +340,7 @@
             </h1>
 
             <p class="text-base sm:text-lg leading-relaxed text-[#57534e]">
-              Brand-name winter overstock. New with tags. Brampton pickup, free GTA delivery on orders over $200.
+              Brand-name winter overstock, new with tags. Add to your bag and check out for Brampton pickup or GTA delivery — free on orders over $200.
             </p>
 
             <div class="flex flex-row gap-3 pt-1">
@@ -249,9 +353,9 @@
             </div>
 
             <div class="pt-3 border-t border-[#e7dfd5] flex flex-wrap gap-2 text-xs font-medium text-[#57534e]">
-              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">No cart or checkout</span>
-              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">Claim by message</span>
-              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">Cash or e-transfer</span>
+              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">Brampton pickup (Free)</span>
+              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">GTA delivery ($15 / Free $200+)</span>
+              <span class="inline-flex items-center rounded-full bg-white border border-[#e7dfd5] px-2.5 py-1">e-Transfer or Cash</span>
             </div>
           </div>
 
@@ -509,6 +613,9 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$25</div>
+              <button type="button" data-add-bag data-bag-id="bundle-3pc" data-bag-name="Starter Pack — 3 pieces" data-bag-sub="Pick any 3 rack pieces" data-bag-price="25" data-bag-img="images/bundle_3pc.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+                Add to bag
+              </button>
               <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%203-piece%20bundle%20(%2425)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Claim this
               </a>
@@ -528,6 +635,9 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$40</div>
+              <button type="button" data-add-bag data-bag-id="bundle-5pc" data-bag-name="5-Piece Bundle" data-bag-sub="Best Value · $8 a piece" data-bag-price="40" data-bag-img="images/bundle_5pc.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+                Add to bag
+              </button>
               <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%205-piece%20bundle%20(%2440)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Claim this
               </a>
@@ -544,6 +654,9 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$48</div>
+              <button type="button" data-add-bag data-bag-id="bundle-tops6" data-bag-name="6-Piece Tops Bundle" data-bag-sub="Tops Edit · Six brand-name tops" data-bag-price="48" data-bag-img="images/bundle_tops6.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+                Add to bag
+              </button>
               <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%206-piece%20tops%20bundle%20(%2448)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Claim this
               </a>
@@ -560,6 +673,9 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$35</div>
+              <button type="button" data-add-bag data-bag-id="bundle-mystery" data-bag-name="5-Piece Mystery Bag" data-bag-sub="Curated Pull · Send your size" data-bag-price="35" data-bag-img="images/bundle_mystery.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+                Add to bag
+              </button>
               <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%205-piece%20mystery%20bag%20(%2435)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Claim this
               </a>
@@ -582,7 +698,7 @@
     <section id="how-it-works" class="py-14 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#b91c1c] mb-1.5">No Cart • No Checkout</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#b91c1c] mb-1.5">Members-Only • Bag &amp; Checkout</p>
           <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#1a1918]">How It Works</h2>
         </div>
 
@@ -602,16 +718,16 @@
             <div class="w-10 h-10 rounded-full bg-[#b91c1c] text-white font-serif-display font-bold text-lg flex items-center justify-center shadow-sm mb-5 relative z-10">
               2
             </div>
-            <h3 class="font-serif-display text-xl font-bold text-[#1a1918] mb-2">Message us on WhatsApp or Facebook to claim it.</h3>
-            <p class="text-sm leading-relaxed text-[#57534e]">Tap "Claim this" on any card. First message holds the piece, no checkout forms.</p>
+            <h3 class="font-serif-display text-xl font-bold text-[#1a1918] mb-2">Add to your bag and check out, or claim it by message.</h3>
+            <p class="text-sm leading-relaxed text-[#57534e]">Tap "Add to bag" on any card, then check out with your name, address, and delivery window. Prefer to talk first? Tap "Claim this" and message us on WhatsApp instead.</p>
           </div>
 
           <div class="relative flex flex-col items-start">
             <div class="w-10 h-10 rounded-full bg-[#b91c1c] text-white font-serif-display font-bold text-lg flex items-center justify-center shadow-sm mb-5 relative z-10">
               3
             </div>
-            <h3 class="font-serif-display text-xl font-bold text-[#1a1918] mb-2">Pay by cash or e-transfer, pickup in Brampton or free GTA delivery over $200.</h3>
-            <p class="text-sm leading-relaxed text-[#57534e]">Once an item sells, it shows as sold and is removed from the shop.</p>
+            <h3 class="font-serif-display text-xl font-bold text-[#1a1918] mb-2">Pay by e-transfer or cash, pickup in Brampton or GTA delivery.</h3>
+            <p class="text-sm leading-relaxed text-[#57534e]">Brampton pickup is free. GTA delivery is $15 flat, free on orders over $200. Once an item sells, it shows as sold and is removed from the shop.</p>
           </div>
         </div>
       </div>
@@ -677,7 +793,7 @@
             </div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#1a1918]">Shoppers World Brampton</h2>
             <p class="text-sm sm:text-base text-[#57534e]">
-              Date to be confirmed. Tell us what you shop for and we'll send you the confirmed pop-up date plus early access before Friday's 8 PM flash sale.
+              Date to be confirmed. Tell us what you shop for and we'll send you the confirmed pop-up date plus early access before Friday's 8 PM flash sale. VIPs also get the new store password first whenever fresh stock lands and the code rotates.
             </p>
             <div class="pt-1 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#78716c]">
               <span>First dibs on your size</span>
@@ -759,10 +875,10 @@
             </details>
             <details class="editorial-card px-5 py-4 group">
               <summary class="font-semibold text-sm sm:text-base text-[#1a1918] cursor-pointer list-none flex items-center justify-between gap-3">
-                <span>Why is there no cart or checkout?</span>
+                <span>How does the bag and checkout work?</span>
                 <span class="text-[#b91c1c] font-bold group-open:rotate-45 transition-transform">+</span>
               </summary>
-              <p class="text-sm text-[#57534e] mt-2.5 leading-relaxed">Most pieces are one-off overstock finds. Claiming by WhatsApp or Facebook message lets us confirm availability immediately and pull sold items from the shop.</p>
+              <p class="text-sm text-[#57534e] mt-2.5 leading-relaxed">Add pieces to your bag, then check out with your name, phone, and delivery or pickup details. Your order goes straight to our WhatsApp, we confirm it, and you pay by Interac e-Transfer or cash. Most pieces are one-off finds, so claiming by message still works too.</p>
             </details>
           </div>
         </div>
@@ -789,15 +905,218 @@
         <a href="https://instagram.com/clearanceclubca" target="_blank" rel="noopener noreferrer" class="hover:text-[#b91c1c] transition-colors">
           Instagram @clearanceclubca
         </a>
+        <button id="footer-lock-btn" type="button" class="hover:text-[#b91c1c] transition-colors underline">Lock Store</button>
         <span class="text-[#57534e]">Brampton pickup</span>
       </div>
     </div>
   </footer>
+  </div><!-- /#storefront-shell -->
 
   <!-- Mobile Sticky Quick-Claim Bar (hidden until you scroll past the hero) -->
   <div id="sticky-claim-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#faf7f2]/95 backdrop-blur-md border-t border-[#e7dfd5] px-4 py-2.5 flex items-center gap-2.5 translate-y-full transition-transform duration-300">
     <a href="#catalog" class="btn-outline flex-1 py-2.5 text-xs font-semibold text-center">Shop all</a>
     <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20an%20item%20from%20the%20winter%20drop." target="_blank" rel="noopener noreferrer" class="btn-crimson flex-1 py-2.5 text-xs font-semibold text-center">Claim on WhatsApp</a>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER SHOPPING BAG DRAWER
+       ========================================================= -->
+  <div id="bag-backdrop" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs"></div>
+  <aside
+    id="bag-drawer"
+    aria-label="Shopping bag"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#faf7f2] border-l border-[#e7dfd5] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="px-5 py-4 bg-white border-b border-[#e7dfd5] flex items-center justify-between">
+      <div>
+        <h2 class="font-serif-display text-xl font-bold text-[#1a1918]">Your Bag</h2>
+        <p id="bag-subtitle" class="text-xs text-[#78716c]">0 items</p>
+      </div>
+      <button id="close-bag-btn" type="button" aria-label="Close bag" class="w-9 h-9 rounded-full hover:bg-[#faf7f2] flex items-center justify-center text-[#1a1918] text-xl font-semibold">&times;</button>
+    </div>
+
+    <!-- Free GTA Delivery Progress Bar -->
+    <div class="px-5 py-3 bg-white border-b border-[#efe9e0]">
+      <p id="free-ship-text" class="text-xs font-medium text-[#1a1918] mb-1.5">
+        Add $200 more for Free GTA Delivery
+      </p>
+      <div class="w-full h-2 rounded-full bg-[#efe9e0] overflow-hidden">
+        <div id="free-ship-bar" class="h-full bg-[#b91c1c] rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Bag Footer -->
+    <div id="bag-footer" class="p-5 bg-white border-t border-[#e7dfd5] space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-[#57534e]">Subtotal</span>
+        <span id="bag-subtotal" class="font-serif-display text-xl font-bold text-[#1a1918]">$0</span>
+      </div>
+      <p class="text-[11px] text-[#78716c]">Brampton pickup (Free) or GTA delivery calculated at checkout.</p>
+      <button
+        id="open-checkout-btn"
+        type="button"
+        disabled
+        class="w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] disabled:bg-[#d6cdc2] disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-colors"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       CHECKOUT MODAL (DELIVERY & PICKUP)
+       ========================================================= -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-xl bg-white border border-[#e7dfd5] rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#efe9e0] flex items-center justify-between">
+        <h2 id="checkout-title" class="font-serif-display text-xl sm:text-2xl font-bold text-[#1a1918]">Checkout</h2>
+        <button id="close-checkout-btn" type="button" aria-label="Close checkout" class="w-9 h-9 rounded-full hover:bg-[#faf7f2] flex items-center justify-center text-[#1a1918] text-xl font-semibold">&times;</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form" class="p-6 overflow-y-auto space-y-5">
+        <!-- Fulfillment Toggle -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#78716c] mb-2">Fulfillment</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="opt-delivery" data-mode="delivery" class="fulfill-btn px-4 py-3 rounded-2xl border-2 border-[#b91c1c] bg-[#b91c1c]/5 text-left transition-all">
+              <span class="block text-sm font-bold text-[#1a1918]">GTA Delivery</span>
+              <span id="opt-delivery-sub" class="block text-xs text-[#57534e]">$15 flat (Free $200+)</span>
+            </button>
+            <button type="button" id="opt-pickup" data-mode="pickup" class="fulfill-btn px-4 py-3 rounded-2xl border border-[#e7dfd5] bg-white text-left transition-all">
+              <span class="block text-sm font-bold text-[#1a1918]">Brampton Pickup</span>
+              <span class="block text-xs text-[#57534e]">Free &bull; Same/next day</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="co-name" class="block text-xs font-semibold text-[#57534e] mb-1">Full Name *</label>
+            <input id="co-name" type="text" required placeholder="Jordan Smith" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white" />
+          </div>
+          <div>
+            <label for="co-phone" class="block text-xs font-semibold text-[#57534e] mb-1">Phone / WhatsApp *</label>
+            <input id="co-phone" type="tel" required placeholder="647-555-0199" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white" />
+          </div>
+        </div>
+
+        <!-- Delivery Address (Hidden on Pickup) -->
+        <div id="delivery-address-fields" class="space-y-3.5">
+          <div>
+            <label for="co-address" class="block text-xs font-semibold text-[#57534e] mb-1">Street Address *</label>
+            <input id="co-address" type="text" required placeholder="123 Main St, Unit 4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-3.5">
+            <div>
+              <label for="co-city" class="block text-xs font-semibold text-[#57534e] mb-1">City *</label>
+              <select id="co-city" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white">
+                <option value="Brampton">Brampton</option>
+                <option value="Mississauga">Mississauga</option>
+                <option value="Toronto">Toronto</option>
+                <option value="Vaughan">Vaughan</option>
+                <option value="Etobicoke">Etobicoke</option>
+                <option value="Oakville / Burlington">Oakville / Burlington</option>
+                <option value="Markham / Richmond Hill">Markham / Richmond Hill</option>
+              </select>
+            </div>
+            <div>
+              <label for="co-window" class="block text-xs font-semibold text-[#57534e] mb-1">Preferred Window</label>
+              <select id="co-window" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white">
+                <option value="Evening (6–9 PM)">Evening (6&ndash;9 PM)</option>
+                <option value="Afternoon (1–5 PM)">Afternoon (1&ndash;5 PM)</option>
+                <option value="Weekend (Flexible)">Weekend (Flexible)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#78716c] mb-2">Payment Method</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="Interac e-Transfer" checked class="text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span class="text-xs sm:text-sm font-semibold text-[#1a1918]">Interac e-Transfer</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="Cash on Delivery / Pickup" class="text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span class="text-xs sm:text-sm font-semibold text-[#1a1918]">Cash</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Notes -->
+        <div>
+          <label for="co-notes" class="block text-xs font-semibold text-[#57534e] mb-1">Delivery / Sizing Notes (Optional)</label>
+          <input id="co-notes" type="text" placeholder="e.g. Buzz #204, or bundle size preferences (M/L)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6cdc2] bg-[#faf7f2] text-sm focus:outline-none focus:border-[#b91c1c] focus:bg-white" />
+        </div>
+
+        <!-- Summary Box -->
+        <div class="rounded-2xl bg-[#faf7f2] border border-[#e7dfd5] p-4 space-y-2 text-sm">
+          <div id="co-summary-items" class="space-y-1.5 text-xs text-[#57534e] pb-2 border-b border-[#e7dfd5]"></div>
+          <div class="flex justify-between">
+            <span class="text-[#57534e]">Subtotal</span>
+            <span id="co-subtotal" class="font-semibold">$0</span>
+          </div>
+          <div class="flex justify-between">
+            <span id="co-ship-label" class="text-[#57534e]">GTA Delivery</span>
+            <span id="co-ship-fee" class="font-semibold">$15</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-[#e7dfd5] text-base font-bold text-[#1a1918]">
+            <span>Total (CAD)</span>
+            <span id="co-total" class="font-serif-display text-xl text-[#b91c1c]">$0</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          Place Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation View -->
+      <div id="checkout-success" class="hidden p-6 overflow-y-auto space-y-5 text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Order Created</p>
+          <h3 class="font-serif-display text-2xl font-bold text-[#1a1918]">Order #<span id="confirm-order-id">CC-1001</span></h3>
+          <p class="text-sm text-[#57534e] mt-1">
+            Tap below to send your itemized order straight to our WhatsApp so we lock in your pieces and delivery window.
+          </p>
+        </div>
+
+        <pre id="confirm-summary-text" class="text-left text-xs bg-[#faf7f2] border border-[#e7dfd5] rounded-2xl p-4 whitespace-pre-wrap font-sans text-[#1a1918]"></pre>
+
+        <div class="space-y-2.5">
+          <a
+            id="confirm-whatsapp-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            Send Order on WhatsApp (647-803-5244)
+          </a>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="copy-order-btn" type="button" class="py-2.5 px-4 rounded-full border border-[#e7dfd5] hover:border-[#1a1918] text-xs font-semibold text-[#1a1918] transition-colors">
+              Copy Receipt
+            </button>
+            <button id="done-order-btn" type="button" class="py-2.5 px-4 rounded-full bg-[#1a1918] text-white text-xs font-semibold">
+              Back to Store
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Toast notification -->
@@ -965,6 +1284,34 @@
 
     const CATALOG_ITEMS = [{"id": "c-tnf-retro-nup-jkt-m-blk","brand": "The North Face","name": "1996 Retro Nuptse","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 339.99,"price": 199,"qty": 1,"condition": "new","img": "images/card_nuptse.jpg","initials": "TN"},{"id": "c-tnf-retro-nup-jkt-l-blk","brand": "The North Face","name": "1996 Retro Nuptse","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Black","retail": 339.99,"price": 199,"qty": 1,"condition": "new","img": "images/card_nuptse.jpg","initials": "TN"},{"id": "c-barbour-quilt-jkt-l-blk","brand": "Barbour","name": "Liddesdale Quilted Jacket","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Black","retail": 199.99,"price": 130,"qty": 2,"condition": "new","img": "images/card_barbour.jpg","initials": "B"},{"id": "c-barbour-quilt-jkt-xl-blk","brand": "Barbour","name": "Liddesdale Quilted Jacket","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 199.99,"price": 130,"qty": 1,"condition": "new","img": "images/card_barbour.jpg","initials": "B"},{"id": "c-levis-sherpa-jkt-m-tan","brand": "Levi's","name": "Sherpa Trucker","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Tan","retail": null,"price": 70,"qty": 1,"condition": "new","img": "images/card_levis.jpg","initials": "L"},{"id": "c-levis-sherpa-jkt-m-grn","brand": "Levi's","name": "Sherpa Trucker","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Green","retail": null,"price": 70,"qty": 1,"condition": "new","img": "images/card_levis_sherpa_trucker_green.jpg","initials": "L"},{"id": "c-levis-sherpa-jkt-l-grn","brand": "Levi's","name": "Sherpa Trucker","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Green","retail": null,"price": 70,"qty": 1,"condition": "new","img": "images/card_levis_sherpa_trucker_green.jpg","initials": "L"},{"id": "c-hunter-long-rain-m-blk","brand": "Hunter","name": "Long Rain Coat","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 139.99,"price": 65,"qty": 1,"condition": "new","img": "images/card_hunter.jpg","initials": "H"},{"id": "c-lole-down-jacket-m-blk","brand": "Lole","name": "Packable Down Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 69.99,"price": 65,"qty": 2,"condition": "new","img": "images/card_lole.jpg","initials": "L"},{"id": "c-lole-down-jacket-s-blk","brand": "Lole","name": "Packable Down Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Black","retail": 69.99,"price": 65,"qty": 1,"condition": "new","img": "images/card_lole.jpg","initials": "L"},{"id": "c-vince-c-wool-blend-m-dbn","brand": "Vince Camuto","name": "Wool Blend Coat","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Dark Brown","retail": 77.99,"price": 55,"qty": 1,"condition": "new","img": "images/card_vince.jpg","initials": "VC"},{"id": "c-benson-cshmr-top-m-blk","brand": "Benson","name": "Cashmere Crew Sweater","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 99.99,"price": 50,"qty": 1,"condition": "new","img": "images/card_benson.jpg","initials": "B"},{"id": "c-benson-cshmr-top-m-dred","brand": "Benson","name": "Cashmere Crew Sweater","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Dark Red","retail": 99.99,"price": 50,"qty": 1,"condition": "new","img": "images/card_benson_cashmere_crew_sweater_dark_red.jpg","initials": "B"},{"id": "c-lanvn-csm-1-4-zip-l-gry","brand": "Lanvin Collection","name": "Cashmere Quarter-Zip","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Grey","retail": 89.99,"price": 45,"qty": 1,"condition": "new","img": "images/card_lanvin.jpg","initials": "LC"},{"id": "c-lanvn-csm-1-4-zip-l-blk","brand": "Lanvin Collection","name": "Cashmere Quarter-Zip","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 89.99,"price": 45,"qty": 1,"condition": "new","img": "images/card_lanvin_collection_cashmere_quarter_zip_black.jpg","initials": "LC"},{"id": "c-bench-eco-parka-xl-gry","brand": "Bench","name": "Eco Parka","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XL","size": "Size XL","colour": "Grey","retail": 79.99,"price": 40,"qty": 1,"condition": "new","img": "images/card_bench.jpg","initials": "B"},{"id": "c-wp-twill-overcoat-m-blk","brand": "Weatherproof","name": "Twill Overcoat","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 79.99,"price": 40,"qty": 2,"condition": "new","img": "images/card_wp_overcoat.jpg","initials": "W"},{"id": "c-wp-twill-overcoat-m-nvy","brand": "Weatherproof","name": "Twill Overcoat","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Navy","retail": 79.99,"price": 40,"qty": 1,"condition": "new","img": "images/card_weatherproof_twill_overcoat_navy.jpg","initials": "W"},{"id": "c-wp-twill-overcoat-l-bei","brand": "Weatherproof","name": "Twill Overcoat","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Beige","retail": 79.99,"price": 40,"qty": 1,"condition": "new","img": null,"initials": "W"},{"id": "c-vans-mcavoy-jkt-xxl-blk","brand": "Vans","name": "McAvoy Jacket","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XXL","size": "Size XXL","colour": "Black","retail": 79.99,"price": 40,"qty": 1,"condition": "new","img": "images/card_vans.jpg","initials": "V"},{"id": "c-wp-puffer-jkt-xl-blk","brand": "Weatherproof","name": "Puffer Jacket","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 59.99,"price": 30,"qty": 1,"condition": "new","img": "images/card_wp_puffer.jpg","initials": "W"},{"id": "c-ch-zip-hdy-xl-blu","brand": "Carhartt","name": "Full-Zip Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Blue","retail": 64.99,"price": 45,"qty": 5,"condition": "new","img": "images/card_carhartt.jpg","initials": "C"},{"id": "c-mack-weldn-pnt-32x34-nvy","brand": "Mack Weldon","name": "Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 32 x 34","colour": "Navy","retail": 32.99,"price": 12.99,"qty": 3,"condition": "new","img": "images/card_mack_weldon_pants_navy.jpg","initials": "MW"},{"id": "c-vc-wool-coat-m-blk","brand": "Vince Camuto","name": "Wool Coat","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 77.99,"price": 45,"qty": 1,"condition": "new","img": "images/card_vince_camuto_wool_coat_black.jpg","initials": "VC"},{"id": "c-vc-wool-coat-m-gry","brand": "Vince Camuto","name": "Wool Coat","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Grey","retail": 77.99,"price": 45,"qty": 1,"condition": "new","img": "images/card_vince_camuto_wool_coat_grey.jpg","initials": "VC"},{"id": "c-fo-5pkt-pant-32x34-blk","brand": "FO","name": "5-Pocket Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 32 x 34","colour": "Black","retail": 34.99,"price": 13.99,"qty": 2,"condition": "new","img": "images/card_fo_5_pocket_pants_black.jpg","initials": "F"},{"id": "c-can-am-twill-jkt-l-tan","brand": "Can-Am","name": "Twill Jacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Tan","retail": 67.99,"price": 34.99,"qty": 1,"condition": "new","img": "images/card_can_am_twill_jacket_tan.jpg","initials": "CA"},{"id": "c-lole-flc-fz-hdy-m-gry","brand": "Lole","name": "Fleece Full-Zip Hoodie","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Grey","retail": 29.99,"price": 11.99,"qty": 2,"condition": "new","img": "images/card_lole_fleece_full_zip_hoodie_grey.jpg","initials": "L"},{"id": "c-wp-ultra-tech-jkt-m-blk","brand": "Weatherproof","name": "Ultra Tech Jacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 49.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_weatherproof_ultra_tech_jacket_black.jpg","initials": "W"},{"id": "c-wp-ultra-tech-jkt-l-nvy","brand": "Weatherproof","name": "Ultra Tech Jacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Navy","retail": 49.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_weatherproof_ultra_tech_jacket_navy.jpg","initials": "W"},{"id": "c-sunice-mens-snpnt-s-blk","brand": "Sunice","name": "Men's Snowpants","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Black","retail": 49.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_sunice_mens_snowpants_black.jpg","initials": "S"},{"id": "c-br-shacket-l-blk","brand": "BR","name": "Shacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 44.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_br_shacket_black.jpg","initials": "B"},{"id": "c-levis-514-jean-32x32-blk","brand": "Levi's","name": "514 Jeans","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 32 x 32","colour": "Black","retail": 44.99,"price": 17.99,"qty": 1,"condition": "new","img": "images/card_levis_514_jeans_black.jpg","initials": "L"},{"id": "c-nhl-mtl-jacket-xl-blu","brand": "NHL","name": "Montreal Jacket","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XL","size": "Size XL","colour": "Blue","retail": 44.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_nhl_montreal_jacket_blue.jpg","initials": "N"},{"id": "c-vic-emanuel-shaket-m-blk","brand": "Vic Emanuel","name": "Shacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 39.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_vic_emanuel_shacket_black.jpg","initials": "VE"},{"id": "c-vic-emanuel-shaket-m-nvy","brand": "Vic Emanuel","name": "Shacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Navy","retail": 39.99,"price": 19.99,"qty": 1,"condition": "new","img": null,"initials": "VE"},{"id": "c-vic-emanuel-shaket-l-gry","brand": "Vic Emanuel","name": "Shacket","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Grey","retail": 39.99,"price": 19.99,"qty": 1,"condition": "new","img": null,"initials": "VE"},{"id": "c-ks-hw-tee-6pk-l-wht","brand": "Kirkland Signature","name": "Heavyweight Tee 6-Pack","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "White","retail": 39.99,"price": 15.99,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_heavyweight_tee_6_pack_white.jpg","initials": "KS"},{"id": "c-ks-hw-tee-6pk-xl-wht","brand": "Kirkland Signature","name": "Heavyweight Tee 6-Pack","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "White","retail": 39.99,"price": 15.99,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_heavyweight_tee_6_pack_white.jpg","initials": "KS"},{"id": "c-ck-jean-36x30-blk","brand": "Calvin Klein","name": "Jeans","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36 x 30","colour": "Black","retail": 38.99,"price": 15.99,"qty": 1,"condition": "new","img": "images/card_calvin_klein_jeans_black.jpg","initials": "CK"},{"id": "c-bc-lined-pant-mx32-blk","brand": "BC","name": "Lined Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size M x 32","colour": "Black","retail": 37.99,"price": 14.99,"qty": 1,"condition": "new","img": "images/card_bc_lined_pants_black.jpg","initials": "B"},{"id": "c-bc-lined-pant-lx30-blk","brand": "BC","name": "Lined Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size L x 30","colour": "Black","retail": 37.99,"price": 14.99,"qty": 1,"condition": "new","img": "images/card_bc_lined_pants_black.jpg","initials": "B"},{"id": "c-bc-lined-pant-mx32-nvy","brand": "BC","name": "Lined Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size M x 32","colour": "Navy","retail": 37.99,"price": 14.99,"qty": 1,"condition": "new","img": "images/card_bc_lined_pants_navy.jpg","initials": "B"},{"id": "c-dakine-mens-vest-m-nvy","brand": "Dakine","name": "Men's Vest","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Navy","retail": 36.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_dakine_mens_vest_navy.jpg","initials": "D"},{"id": "c-dakine-mens-vest-m-blk","brand": "Dakine","name": "Men's Vest","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 36.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_dakine_mens_vest_black.jpg","initials": "D"},{"id": "c-ks-sftshll-bomber-xl-blk","brand": "Kirkland Signature","name": "Softshell Bomber","dept": "mens","deptLabel": "Men's","cat": "Outerwear","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 34.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_softshell_bomber_black.jpg","initials": "KS"},{"id": "c-br-quilted-vest-m-blu","brand": "BR","name": "Quilted Vest","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Blue","retail": 34.99,"price": 19.99,"qty": 1,"condition": "new","img": "images/card_br_quilted_vest_blue.jpg","initials": "B"},{"id": "c-fo-5pkt-pant-32x30-nvy","brand": "FO","name": "5-Pocket Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 32 x 30","colour": "Navy","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_fo_5_pocket_pants_navy.jpg","initials": "F"},{"id": "c-nhl-edmnt-hoodie-xs-gry","brand": "NHL","name": "Edmonton Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Grey","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_nhl_edmonton_hoodie_grey.jpg","initials": "N"},{"id": "c-nhl-mtl-jogger-l-blu","brand": "NHL","name": "Montreal Joggers","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Blue","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_nhl_montreal_joggers_blue.jpg","initials": "N"},{"id": "c-nhl-edm-jogger-l-blu","brand": "NHL","name": "Edmonton Joggers","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Blue","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_nhl_edmonton_joggers_blue.jpg","initials": "N"},{"id": "c-nhl-men-pj-set-s-tor","brand": "NHL","name": "Men's Pajama Set","dept": "mens","deptLabel": "Men's","cat": "Sleepwear","sizeKey": "S","size": "Size S","colour": "Toronto","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_nhl_mens_pajama_set_toronto.jpg","initials": "N"},{"id": "c-haggar-prf-pant-32x32-bei","brand": "Haggar","name": "PRF Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 32 x 32","colour": "Beige","retail": 34.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_haggar_prf_pants_beige.jpg","initials": "H"},{"id": "c-bc-qult-w-hd-l-red","brand": "BC","name": "Quilted With Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Red","retail": 33.99,"price": 13.99,"qty": 1,"condition": "new","img": null,"initials": "B"},{"id": "c-bc-qult-w-hd-xxl-red","brand": "BC","name": "Quilted With Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XXL","size": "Size XXL","colour": "Red","retail": 33.99,"price": 13.99,"qty": 1,"condition": "new","img": null,"initials": "B"},{"id": "c-hagar-drs-pnt-36x32-blk","brand": "Haggar","name": "Dress Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36 x 32","colour": "Black","retail": 33.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_haggar_dress_pants_black.jpg","initials": "H"},{"id": "c-hagar-drs-pnt-36x32-dgry","brand": "Haggar","name": "Dress Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36 x 32","colour": "Dark Grey","retail": 33.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_haggar_dress_pants_dark_grey.jpg","initials": "H"},{"id": "c-hagar-drs-pnt-36x32-blu","brand": "Haggar","name": "Dress Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36 x 32","colour": "Blue","retail": 33.99,"price": 13.99,"qty": 1,"condition": "new","img": "images/card_haggar_dress_pants_blue.jpg","initials": "H"},{"id": "c-adidas-fleec-pant-l-blk","brand": "Adidas","name": "Fleece Pants","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 31.99,"price": 12.99,"qty": 1,"condition": "new","img": "images/card_adidas_fleece_pants_black.jpg","initials": "A"},{"id": "c-adidas-fleec-hd-xs-blk","brand": "Adidas","name": "Fleece Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Black","retail": 31.99,"price": 12.99,"qty": 1,"condition": "new","img": "images/card_adidas_fleece_hoodie_black.jpg","initials": "A"},{"id": "c-adidas-fleec-hd-s-blk","brand": "Adidas","name": "Fleece Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Black","retail": 31.99,"price": 12.99,"qty": 1,"condition": "new","img": "images/card_adidas_fleece_hoodie_black.jpg","initials": "A"},{"id": "c-adidas-fleec-hd-xl-blk","brand": "Adidas","name": "Fleece Hoodie","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 31.99,"price": 12.99,"qty": 1,"condition": "new","img": "images/card_adidas_fleece_hoodie_black.jpg","initials": "A"},{"id": "c-ck-tch-short-36-dblu","brand": "Calvin Klein","name": "Tech Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36","colour": "Dark Blue","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_calvin_klein_tech_shorts_dark_blue.jpg","initials": "CK"},{"id": "c-ck-tch-short-36-gry","brand": "Calvin Klein","name": "Tech Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 36","colour": "Grey","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_calvin_klein_tech_shorts_grey.jpg","initials": "CK"},{"id": "c-ck-tch-short-38-gry","brand": "Calvin Klein","name": "Tech Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "num","size": "Size 38","colour": "Grey","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_calvin_klein_tech_shorts_grey.jpg","initials": "CK"},{"id": "c-lole-flc-fz-hdy-s-blk","brand": "Lole","name": "Fleece Full-Zip Hoodie","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Black","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_lole_fleece_full_zip_hoodie_black.jpg","initials": "L"},{"id": "c-lole-flc-fz-hdy-l-nvy","brand": "Lole","name": "Fleece Full-Zip Hoodie","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Navy","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_lole_fleece_full_zip_hoodie_navy.jpg","initials": "L"},{"id": "c-lole-flc-fz-hdy-xl-nvy","brand": "Lole","name": "Fleece Full-Zip Hoodie","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Navy","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_lole_fleece_full_zip_hoodie_navy.jpg","initials": "L"},{"id": "c-nhl-jogger-l-mtl-blu","brand": "NHL","name": "Joggers","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Montreal / Blue","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_nhl_montreal_joggers_blue.jpg","initials": "N"},{"id": "c-nhl-jogger-xs-edm-blu","brand": "NHL","name": "Joggers","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Edmonton / Blue","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_nhl_edmonton_joggers_blue.jpg","initials": "N"},{"id": "c-peti-lem-xmas-set-lds-xs","brand": "Petite Lem","name": "Christmas Set","dept": "womens","deptLabel": "Women's","cat": "Holiday","sizeKey": "XS","size": "Size XS","colour": null,"retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_petite_lem_christmas_set.jpg","initials": "PL"},{"id": "c-skido-kid-baslayer-xl-blk","brand": "Ski-Doo","name": "Kids Baselayer","dept": "mens","deptLabel": "Men's","cat": "Kids","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 29.99,"price": 11.99,"qty": 1,"condition": "new","img": null,"initials": "SD"},{"id": "c-cnvrse-lnge-short-m-red","brand": "Converse","name": "Lounge Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Red","retail": 28.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_converse_lounge_shorts_red.jpg","initials": "C"},{"id": "c-cnvrse-lnge-short-m-blu","brand": "Converse","name": "Lounge Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Blue","retail": 28.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_converse_lounge_shorts_blue.jpg","initials": "C"},{"id": "c-cnvrse-lnge-short-l-red","brand": "Converse","name": "Lounge Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Red","retail": 28.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_converse_lounge_shorts_red.jpg","initials": "C"},{"id": "c-cnvrse-lnge-short-l-blu","brand": "Converse","name": "Lounge Shorts","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Blue","retail": 28.99,"price": 11.99,"qty": 1,"condition": "new","img": "images/card_converse_lounge_shorts_blue.jpg","initials": "C"},{"id": "c-layr-zero-lng-set-m-blk","brand": "LAYR","name": "Zero Lounge Set","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 27.99,"price": 10.99,"qty": 1,"condition": "new","img": null,"initials": "L"},{"id": "c-nautica-swtshrt-l-blk","brand": "Nautica","name": "Sweatshirt","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 26.99,"price": 10.99,"qty": 1,"condition": "new","img": "images/card_nautica_sweatshirt_black.jpg","initials": "N"},{"id": "c-nautica-swtshrt-l-dred","brand": "Nautica","name": "Sweatshirt","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Dark Red","retail": 26.99,"price": 10.99,"qty": 1,"condition": "new","img": "images/card_nautica_sweatshirt_dark_red.jpg","initials": "N"},{"id": "c-ski-doo-bottoms-m-blk","brand": "Ski-Doo","name": "Bottoms","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 26.99,"price": 10.99,"qty": 1,"condition": "new","img": "images/card_ski_doo_bottoms_black.jpg","initials": "SD"},{"id": "c-modetta-rib-crew-xl-blk","brand": "Mondetta","name": "Ribbed Crew","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 26.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_mondetta_ribbed_crew_black.jpg","initials": "M"},{"id": "c-modetta-rib-crew-xl-nvy","brand": "Mondetta","name": "Ribbed Crew","dept": "mens","deptLabel": "Men's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Navy","retail": 26.99,"price": 10,"qty": 1,"condition": "new","img": "images/card_mondetta_ribbed_crew_navy.jpg","initials": "M"},{"id": "c-black-bow-adaptive-cup-m","brand": "Black Bow","name": "Adaptive Cup","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": null,"retail": 36.99,"price": 15,"qty": 3,"condition": "new","img": null,"initials": "BB"},{"id": "c-bali-comfort-rev-2pk-m","brand": "Bali","name": "Comfort Reversible 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": null,"retail": 39.99,"price": 16,"qty": 2,"condition": "new","img": "images/card_bali_comfort_reversible_2_pack.jpg","initials": "B"},{"id": "c-kensie-anorak-ss-m-olv","brand": "Kensie","name": "Short Sleeve Anorak","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Olive","retail": 79.99,"price": 30,"qty": 1,"condition": "new","img": null,"initials": "K"},{"id": "c-k-a-diaper-bag-os-tan","brand": "K+A","name": "Diaper Bag","dept": "womens","deptLabel": "Women's","cat": "Bags","sizeKey": "os","size": "One Size","colour": "Tan","retail": 74.99,"price": 34,"qty": 1,"condition": "new","img": "images/card_k_a_diaper_bag_tan.jpg","initials": "K"},{"id": "c-th-mid-mixed-media-l-blk","brand": "Tommy Hilfiger","name": "Mid Mixed Media","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Black","retail": 72.99,"price": 50,"qty": 1,"condition": "new","img": "images/card_tommy_hilfiger_mid_mixed_media_black.jpg","initials": "TH"},{"id": "c-lole-short-down-l-lgy","brand": "Lole","name": "Short Down","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Light Grey","retail": 68.99,"price": 40,"qty": 1,"condition": "new","img": "images/card_lole_short_down_light_grey.jpg","initials": "L"},{"id": "c-natural-leak-4pk-m-brn","brand": "Natural","name": "Leak-Proof 4-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Brown","retail": 29.99,"price": 12,"qty": 2,"condition": "new","img": "images/card_natural_leak_proof_4pack_black.jpg","initials": "N"},{"id": "c-ken-cole-quilted-xxl-dgy","brand": "Kenneth Cole","name": "Quilted","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "XXL","size": "Size XXL","colour": "Dark Grey","retail": 59.99,"price": 30,"qty": 1,"condition": "new","img": "images/card_kenneth_cole_quilted_dark_grey.jpg","initials": "KC"},{"id": "c-bb-velour-lnge-set-m-blu","brand": "BB","name": "Velour Lounge Set","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "M","size": "Size M","colour": "Blue","retail": 29.99,"price": 12,"qty": 2,"condition": "new","img": null,"initials": "B"},{"id": "c-wp-quilted-jkt-s-nvy","brand": "Weatherproof","name": "Quilted Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Navy","retail": 56.99,"price": 26,"qty": 1,"condition": "new","img": "images/card_weatherproof_quilted_jacket_navy.jpg","initials": "W"},{"id": "c-wp-quilted-jkt-m-tpe","brand": "Weatherproof","name": "Quilted Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Taupe","retail": 56.99,"price": 26,"qty": 1,"condition": "new","img": "images/card_weatherproof_quilted_jacket_taupe.jpg","initials": "W"},{"id": "c-wp-quilted-jkt-l-tpe","brand": "Weatherproof","name": "Quilted Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Taupe","retail": 56.99,"price": 30,"qty": 1,"condition": "new","img": "images/card_weatherproof_quilted_jacket_taupe.jpg","initials": "W"},{"id": "c-wp-long-vest-l-olv","brand": "Weatherproof","name": "Long Vest","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Olive","retail": 54.99,"price": 28,"qty": 1,"condition": "new","img": "images/card_weatherproof_long_vest_olive.jpg","initials": "W"},{"id": "c-sunice-snowpants-m-blk","brand": "Sunice","name": "Snowpants","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Black","retail": 49.99,"price": 20,"qty": 1,"condition": "new","img": "images/card_sunice_snowpants_black.jpg","initials": "S"},{"id": "c-dkny-vest-8-blk","brand": "DKNY","name": "Vest","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 8","colour": "Black","retail": 49.99,"price": 20,"qty": 1,"condition": "new","img": "images/card_dkny_vest_black.jpg","initials": "D"},{"id": "c-sunice-snowpants-m-bge","brand": "Sunice","name": "Snowpants","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Beige","retail": 49.99,"price": 20,"qty": 1,"condition": "new","img": "images/card_sunice_snowpants_black.jpg","initials": "S"},{"id": "c-sunice-snowpants-l-bge","brand": "Sunice","name": "Snowpants","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Beige","retail": 49.99,"price": 20,"qty": 1,"condition": "new","img": "images/card_sunice_snowpants_black.jpg","initials": "S"},{"id": "c-bench-cbleknt-swt-s-ivy","brand": "Bench","name": "Cable Knit Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Ivy","retail": 44.99,"price": 18,"qty": 1,"condition": "new","img": "images/card_bench_cable_knit_sweater_ivy.jpg","initials": "B"},{"id": "c-lole-sherpa-anorak-l-blk","brand": "Lole","name": "Sherpa Anorak","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Black","retail": 42.99,"price": 17,"qty": 1,"condition": "new","img": "images/card_lole_sherpa_anorak_black.jpg","initials": "L"},{"id": "c-levis-trucker-jkt-s-blu","brand": "Levi's","name": "Trucker Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Blue","retail": 39.99,"price": 16,"qty": 1,"condition": "new","img": "images/card_levis_trucker_jacket_blue.jpg","initials": "L"},{"id": "c-bebe-skinny-jeans-4-blu","brand": "Bebe","name": "Skinny Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 4","colour": "Blue","retail": 39.99,"price": 16,"qty": 1,"condition": "new","img": "images/card_bebe_skinny_jeans_blue.jpg","initials": "B"},{"id": "c-bebe-stretch-jeans-4-blu","brand": "Bebe","name": "Stretch Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 4","colour": "Blue","retail": 39.99,"price": 16,"qty": 1,"condition": "new","img": "images/card_bebe_stretch_jeans_blue.jpg","initials": "B"},{"id": "c-bali-cotton-bra-2pk-36c","brand": "Bali","name": "Cotton Bra 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 36C","colour": null,"retail": 39.99,"price": 16,"qty": 1,"condition": "new","img": "images/card_bali_cotton_bra_2_pack.jpg","initials": "B"},{"id": "c-black-bow-adaptive-cup-l","brand": "Black Bow","name": "Adaptive Cup","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": null,"retail": 36.99,"price": 15,"qty": 1,"condition": "new","img": null,"initials": "BB"},{"id": "c-tr-lounge-pants-l-blk","brand": "TR","name": "Lounge Pants","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "L","size": "Size L","colour": "Black","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": null,"initials": "T"},{"id": "c-lb-bootcut-jean-28-blu","brand": "LB","name": "Bootcut Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 28","colour": "Blue","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_lb_bootcut_jeans_blue.jpg","initials": "L"},{"id": "c-ss-hr-barrel-jean-8-blu","brand": "SS","name": "High-Rise Barrel Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 8","colour": "Blue","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-lb-wide-leg-jeans-27-dblu","brand": "LB","name": "Wide Leg Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 27","colour": "Dark Blue","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_lb_wide_leg_jeans_dark_blue.jpg","initials": "L"},{"id": "c-nat-ad-comf-bra2pk-xl-bei","brand": "NAT AD","name": "Comfort Bra 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Beige","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_nat_ad_comfort_bra_2pack_beige.jpg","initials": "NA"},{"id": "c-paradox-insulated-xxl-blk","brand": "Paradox","name": "Insulated","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "XXL","size": "Size XXL","colour": "Black","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_paradox_insulated_black.jpg","initials": "P"},{"id": "c-nhl-teams-crewneck-m-cal","brand": "NHL","name": "Teams Crewneck","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Calgary","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_nhl_teams_crewneck_calgary.jpg","initials": "N"},{"id": "c-ss-wide-jeans-14-blu","brand": "SS","name": "Wide Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 14","colour": "Blue","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-ss-wide-jeans-14-blk","brand": "SS","name": "Wide Jeans","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 14","colour": "Black","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-lole-puffer-tote-os-blk","brand": "Lole","name": "Puffer Tote","dept": "womens","deptLabel": "Women's","cat": "Bags","sizeKey": "os","size": "One Size","colour": "Black","retail": 33.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_lole_puffer_tote_black.jpg","initials": "L"},{"id": "c-lp-shrpa-shacket-m-brn","brand": "LP","name": "Sherpa Shacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "M","size": "Size M","colour": "Brown","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": null,"initials": "L"},{"id": "c-nhl-teams-crewneck-s-cal","brand": "NHL","name": "Teams Crewneck","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Calgary","retail": 34.99,"price": 14,"qty": 1,"condition": "new","img": "images/card_nhl_teams_crewneck_calgary.jpg","initials": "N"},{"id": "c-parasuco-dnm-jckt-xl-blu","brand": "Parasuco","name": "Denim Jacket","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Blue","retail": 32.99,"price": 13,"qty": 1,"condition": "new","img": "images/card_parasuco_denim_jacket_blue.jpg","initials": "P"},{"id": "c-parasuco-dnm-jckt-m-blk","brand": "Parasuco","name": "Denim Jacket","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 32.99,"price": 13,"qty": 1,"condition": "new","img": "images/card_parasuco_denim_jacket_black.jpg","initials": "P"},{"id": "c-ks-ottoman-fz-l-lbl","brand": "Kirkland Signature","name": "Ottoman Full-Zip","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Light Blue","retail": 32.99,"price": 13,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_ottoman_full_zip_light_blue.jpg","initials": "KS"},{"id": "c-ks-ottoman-fz-l-brn","brand": "Kirkland Signature","name": "Ottoman Full-Zip","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Brown","retail": 32.99,"price": 13,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_ottoman_full_zip_brown.jpg","initials": "KS"},{"id": "c-dalia-garment-pant-6-nvy","brand": "Dalia","name": "Garment Pants","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 6","colour": "Navy","retail": 31.99,"price": 13,"qty": 1,"condition": "new","img": "images/card_dalia_garment_pants_navy.jpg","initials": "D"},{"id": "c-tuff-flc-slacks-s-dbl","brand": "Tuff","name": "Fleece Slacks","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Dark Blue","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "T"},{"id": "c-natural-nshrt-2pk-xl-blk","brand": "Natural","name": "Nightshirt 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "N"},{"id": "c-br-crewneck-swater-s-tpe","brand": "BR","name": "Crewneck Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Taupe","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_br_crewneck_sweater_taupe.jpg","initials": "B"},{"id": "c-tuff-otto-pullovr-m-blk","brand": "Tuff","name": "Otto Pullover","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_tuff_otto_pullover_black.jpg","initials": "T"},{"id": "c-ks-flare-legging-xxl-brn","brand": "Kirkland Signature","name": "Flare Leggings","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XXL","size": "Size XXL","colour": "Brown","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_kirkland_signature_flare_leggings_brown.jpg","initials": "KS"},{"id": "c-natural-leak-4pk-s-blk","brand": "Natural","name": "Leak-Proof 4-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_natural_leak_proof_4pack_black.jpg","initials": "N"},{"id": "c-br-crewneck-swater-s-blu","brand": "BR","name": "Crewneck Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Blue","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_br_crewneck_sweater_blue.jpg","initials": "B"},{"id": "c-br-crewneck-swater-m-pnk","brand": "BR","name": "Crewneck Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Pink","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_br_crewneck_sweater_pink.jpg","initials": "B"},{"id": "c-ck-luxe-bra-2pk-34b-blk","brand": "Calvin Klein","name": "Luxe Bra 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "num","size": "Size 34B","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_calvin_klein_luxe_bra_2pack_black.jpg","initials": "CK"},{"id": "c-sd-sherpa-vest-s-crm","brand": "SD","name": "Sherpa Vest","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Cream","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_sd_sherpa_vest_cream.jpg","initials": "S"},{"id": "c-nicole-m-dress-m-blu","brand": "Nicole M.","name": "Dress","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Blue","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_nicole_m_dress_blue.jpg","initials": "NM"},{"id": "c-buffalo-bonded-bra-l-blk","brand": "Buffalo","name": "Bonded Bra","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_buffalo_bonded_bra_black.jpg","initials": "B"},{"id": "c-keith-haring-2pc-s-blu","brand": "Keith Haring","name": "2-Piece","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Blue","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "KH"},{"id": "c-s-s-crwnk-pullover-xs-tan","brand": "S+S","name": "Crewneck Pullover","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Tan","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-tkee-rib-sk-pants-xs-brn","brand": "Tkees","name": "Ribbed SK Pants","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Brown","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_tkees_ribbed_sk_pants_brown.jpg","initials": "T"},{"id": "c-tkees-1-4-zip-swtr-xl-blk","brand": "Tkees","name": "Quarter-Zip Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "T"},{"id": "c-scco-wl-prov-pant-l-blk","brand": "SC+CO","name": "WL Prov Pants","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-pj-salvage-whimsy-xl-pnk","brand": "PJ Salvage","name": "Whimsy","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "XL","size": "Size XL","colour": "Pink","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_pj_salvage_whimsy_pink.jpg","initials": "PS"},{"id": "c-buffalo-bonded-bra-m-blk","brand": "Buffalo","name": "Bonded Bra","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_buffalo_bonded_bra_black.jpg","initials": "B"},{"id": "c-sc-co-crewneck-top-xl-blk","brand": "SC+CO","name": "Crewneck Top","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_sc_co_crewneck_top_black.jpg","initials": "S"},{"id": "c-bb-velour-lnge-set-xl-blk","brand": "BB","name": "Velour Lounge Set","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "XL","size": "Size XL","colour": "Black","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "B"},{"id": "c-ck-bralette-2pk-l-pnk","brand": "Calvin Klein","name": "Bralette 2-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Pink","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_calvin_klein_bralette_2pack_pink.jpg","initials": "CK"},{"id": "c-s-s-crwnk-pullover-m-mlt","brand": "S+S","name": "Crewneck Pullover","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "M","size": "Size M","colour": "Multi","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-sc-co-crewneck-top-l-gry","brand": "SC+CO","name": "Crewneck Top","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Grey","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_sc_co_crewneck_top_black.jpg","initials": "S"},{"id": "c-bb-velour-lnge-set-xs-tpe","brand": "BB","name": "Velour Lounge Set","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "XS","size": "Size XS","colour": "Taupe","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "B"},{"id": "c-tkees-1-4-zip-swtr-xs-brn","brand": "Tkees","name": "Quarter-Zip Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "XS","size": "Size XS","colour": "Brown","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_tkees_quarter_zip_sweater_brown.jpg","initials": "T"},{"id": "c-scco-wl-prov-pant-l-gry","brand": "SC+CO","name": "WL Prov Pants","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "L","size": "Size L","colour": "Grey","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "S"},{"id": "c-lz-fuzzy-2pc-set-s-brn","brand": "LZ","name": "Fuzzy 2-Piece Set","dept": "womens","deptLabel": "Women's","cat": "Sleepwear","sizeKey": "S","size": "Size S","colour": "Brown","retail": 29.99,"price": 12,"qty": 1,"condition": "new","img": null,"initials": "L"},{"id": "c-merrell-mix-media-l-dpk","brand": "Merrell","name": "Mixed Media","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Dark Pink","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_merrell_mixed_media_dark_pink.jpg","initials": "M"},{"id": "c-mondetta-jck-tric-xxl-blk","brand": "Mondetta","name": "Tricot Jacket","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "XXL","size": "Size XXL","colour": "Black","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_mondetta_tricot_jacket_black.jpg","initials": "M"},{"id": "c-tuff-yoga-pantd2-l-blk","brand": "Tuff","name": "Yoga Pant D2","dept": "womens","deptLabel": "Women's","cat": "Activewear","sizeKey": "L","size": "Size L","colour": "Black","retail": 28.99,"price": 12,"qty": 1,"condition": "new","img": "images/card_tuff_yoga_pant_d2_black.jpg","initials": "T"},{"id": "c-merrell-mix-media-s-crm","brand": "Merrell","name": "Mixed Media","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "S","size": "Size S","colour": "Cream","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_merrell_mixed_media_cream.jpg","initials": "M"},{"id": "c-merrell-mix-media-l-crm","brand": "Merrell","name": "Mixed Media","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "L","size": "Size L","colour": "Cream","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_merrell_mixed_media_cream.jpg","initials": "M"},{"id": "c-merrell-mix-media-xxl-crm","brand": "Merrell","name": "Mixed Media","dept": "womens","deptLabel": "Women's","cat": "Outerwear","sizeKey": "XXL","size": "Size XXL","colour": "Cream","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_merrell_mixed_media_cream.jpg","initials": "M"},{"id": "c-danskin-hoodie-fz-s-drd","brand": "Danskin","name": "Full-Zip Hoodie","dept": "womens","deptLabel": "Women's","cat": "Activewear","sizeKey": "S","size": "Size S","colour": "Dark Red","retail": 27.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_danskin_full_zip_hoodie_dark_red.jpg","initials": "D"},{"id": "c-ck-bikini-4pk-s-blk","brand": "Calvin Klein","name": "Bikini 4-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Black","retail": 26.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_calvin_klein_bikini_4pack_black.jpg","initials": "CK"},{"id": "c-halston-ss-sweater-s-blu","brand": "Halston","name": "Short Sleeve Sweater","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Blue","retail": 26.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_halston_short_sleeve_sweater_blue.jpg","initials": "H"},{"id": "c-ck-bikini-4pk-s-blu","brand": "Calvin Klein","name": "Bikini 4-Pack","dept": "womens","deptLabel": "Women's","cat": "Apparel","sizeKey": "S","size": "Size S","colour": "Blue","retail": 26.99,"price": 11,"qty": 1,"condition": "new","img": "images/card_calvin_klein_bikini_4pack_blue.jpg","initials": "CK"}];
 
+    // =========================================================
+    // STORE CONFIGURATION (EDIT PASSWORD & DELIVERY RULES HERE)
+    // =========================================================
+    const STORE_CONFIG = {
+      accessCode: 'CLUB2026',       // Change this anytime to update the store password
+      whatsappNumber: '16478035244',
+      deliveryFee: 15,              // Flat GTA delivery fee under $200
+      freeDeliveryMin: 200          // Orders $200+ get free GTA delivery
+    };
+
+    let cart = [];
+    let fulfillmentMode = 'delivery'; // 'delivery' | 'pickup'
+    let lastOrderText = '';
+
+    function escAttr(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    }
+
+    function bagLabel(id) {
+      const inBag = cart.find(i => i.id === id);
+      return inBag ? `In Bag (${inBag.qty})` : 'Add to bag';
+    }
+
+    function refreshGrids() {
+      renderHeroes();
+      renderCatalog();
+    }
+
     let toastTimer = null;
     const toastEl = document.getElementById('toast');
 
@@ -1057,8 +1404,11 @@
             </div>
           </div>
 
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6">
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-5 text-sm font-semibold text-center">
+          <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
+            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr(item.size)}" data-bag-price="${item.price}" data-bag-img="${item.img || ''}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+              ${bagLabel(item.id)}
+            </button>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
               Claim this
             </a>
           </div>
@@ -1294,8 +1644,11 @@
             </div>
           </div>
 
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6">
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-5 text-sm font-semibold text-center">
+          <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
+            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${item.img || ''}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+              ${bagLabel(item.id)}
+            </button>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
               Claim this
             </a>
           </div>
@@ -1578,7 +1931,342 @@
       document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
     }
 
-      /* ---------------- Sticky claim bar: show only after scrolling past the hero ---------------- */
+      /* ---------------- Members-only password gate ---------------- */
+    const gateEl = document.getElementById('password-gate');
+    const gateForm = document.getElementById('gate-form');
+    const gateInput = document.getElementById('gate-password');
+    const gateError = document.getElementById('gate-error');
+    const gateToggle = document.getElementById('gate-password-toggle');
+    const gateEyeOpen = document.getElementById('gate-eye-open');
+    const gateEyeClosed = document.getElementById('gate-eye-closed');
+    const shellEl = document.getElementById('storefront-shell');
+
+    function unlockStore(persist = true) {
+      gateEl.classList.add('hidden');
+      shellEl.classList.remove('gate-blur');
+      if (persist) {
+        try { localStorage.setItem('cc_unlocked', STORE_CONFIG.accessCode); } catch (e) {}
+      }
+    }
+
+    function lockStore() {
+      try { localStorage.removeItem('cc_unlocked'); } catch (e) {}
+      gateInput.value = '';
+      gateError.classList.add('hidden');
+      gateEl.classList.remove('hidden');
+      shellEl.classList.add('gate-blur');
+      setTimeout(() => gateInput.focus(), 50);
+    }
+
+    function initGate() {
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = (params.get('code') || '').trim().toUpperCase();
+      let saved = '';
+      try { saved = localStorage.getItem('cc_unlocked') || ''; } catch (e) {}
+
+      if (urlCode === STORE_CONFIG.accessCode.toUpperCase() || saved === STORE_CONFIG.accessCode) {
+        unlockStore(true);
+      } else {
+        shellEl.classList.add('gate-blur');
+        gateEl.classList.remove('hidden');
+      }
+    }
+
+    gateForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const entered = gateInput.value.trim().toUpperCase();
+      if (entered === STORE_CONFIG.accessCode.toUpperCase()) {
+        gateError.classList.add('hidden');
+        unlockStore(true);
+      } else {
+        gateError.classList.remove('hidden');
+        gateInput.classList.add('animate-shake');
+        setTimeout(() => gateInput.classList.remove('animate-shake'), 350);
+        gateInput.focus();
+      }
+    });
+
+    gateToggle.addEventListener('click', () => {
+      const showing = gateInput.type === 'text';
+      gateInput.type = showing ? 'password' : 'text';
+      gateEyeOpen.classList.toggle('hidden', !showing);
+      gateEyeClosed.classList.toggle('hidden', showing);
+      gateToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      gateInput.focus();
+    });
+
+    document.getElementById('lock-store-btn').addEventListener('click', lockStore);
+    document.getElementById('footer-lock-btn').addEventListener('click', lockStore);
+
+    /* ---------------- Shopping bag / cart ---------------- */
+    const headerBagCount = document.getElementById('header-bag-count');
+    const bagDrawer = document.getElementById('bag-drawer');
+    const bagBackdrop = document.getElementById('bag-backdrop');
+    const bagItemsEl = document.getElementById('bag-items');
+    const bagSubtitleEl = document.getElementById('bag-subtitle');
+    const bagSubtotalEl = document.getElementById('bag-subtotal');
+    const freeShipText = document.getElementById('free-ship-text');
+    const freeShipBar = document.getElementById('free-ship-bar');
+    const openCheckoutBtn = document.getElementById('open-checkout-btn');
+    const checkoutModal = document.getElementById('checkout-modal');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutSuccess = document.getElementById('checkout-success');
+
+    function saveCart() {
+      try { localStorage.setItem('cc_cart', JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem('cc_cart');
+        if (raw) cart = JSON.parse(raw);
+      } catch (e) { cart = []; }
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getCartQty() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function addToCart(entry) {
+      const existing = cart.find(i => i.id === entry.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...entry, qty: 1 });
+      }
+      saveCart();
+      renderBag();
+      refreshGrids();
+      showToast(`Added ${entry.name} to bag`);
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      renderBag();
+      refreshGrids();
+    }
+
+    function openBag() {
+      renderBag();
+      bagBackdrop.classList.remove('hidden');
+      bagDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeBag() {
+      bagBackdrop.classList.add('hidden');
+      bagDrawer.classList.add('translate-x-full');
+    }
+
+    function renderBag() {
+      const qty = getCartQty();
+      const subtotal = getCartSubtotal();
+      headerBagCount.textContent = qty;
+      bagSubtitleEl.textContent = `${qty} ${qty === 1 ? 'item' : 'items'}`;
+      bagSubtotalEl.textContent = `$${subtotal}`;
+      openCheckoutBtn.disabled = cart.length === 0;
+
+      const remaining = Math.max(0, STORE_CONFIG.freeDeliveryMin - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / STORE_CONFIG.freeDeliveryMin) * 100));
+      freeShipBar.style.width = `${pct}%`;
+      if (remaining === 0 && subtotal > 0) {
+        freeShipText.innerHTML = '<span class="text-emerald-700 font-semibold">Unlocked: Free GTA Delivery!</span>';
+        freeShipBar.classList.remove('bg-[#b91c1c]');
+        freeShipBar.classList.add('bg-emerald-600');
+      } else {
+        freeShipText.textContent = `Add $${remaining} more for Free GTA Delivery`;
+        freeShipBar.classList.add('bg-[#b91c1c]');
+        freeShipBar.classList.remove('bg-emerald-600');
+      }
+
+      if (cart.length === 0) {
+        bagItemsEl.innerHTML = `
+          <div class="text-center py-12 text-[#78716c]">
+            <p class="font-serif-display text-lg font-bold text-[#1a1918] mb-1">Your bag is empty</p>
+            <p class="text-xs">Add outerwear or bundles to start checking out.</p>
+          </div>
+        `;
+        return;
+      }
+
+      bagItemsEl.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3.5 bg-white border border-[#e7dfd5] rounded-2xl p-3">
+          ${item.img
+            ? `<img src="${item.img}" alt="${escAttr(item.name)}" class="w-16 h-16 rounded-xl object-contain bg-white border border-[#efe9e0] p-1 shrink-0" />`
+            : `<div class="w-16 h-16 rounded-xl bg-[#b91c1c]/10 text-[#b91c1c] flex items-center justify-center font-serif-display font-bold text-lg shrink-0">PACK</div>`
+          }
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-[#1a1918] truncate">${escAttr(item.name)}</p>
+            <p class="text-xs text-[#78716c]">${escAttr(item.subtitle)}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center gap-2 border border-[#e7dfd5] rounded-full px-2 py-0.5 bg-[#faf7f2]">
+                <button type="button" data-bag-dec="${escAttr(item.id)}" class="text-sm font-bold text-[#1a1918] px-1 hover:text-[#b91c1c]">&minus;</button>
+                <span class="text-xs font-semibold min-w-[16px] text-center">${item.qty}</span>
+                <button type="button" data-bag-inc="${escAttr(item.id)}" class="text-sm font-bold text-[#1a1918] px-1 hover:text-[#b91c1c]">+</button>
+              </div>
+              <span class="font-serif-display font-bold text-base text-[#1a1918]">$${item.price * item.qty}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('open-bag-btn').addEventListener('click', openBag);
+    document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+    bagBackdrop.addEventListener('click', closeBag);
+
+    /* ---------------- Checkout modal ---------------- */
+    function updateCheckoutSummary() {
+      const subtotal = getCartSubtotal();
+      const isFreeDelivery = subtotal >= STORE_CONFIG.freeDeliveryMin;
+      const shipFee = fulfillmentMode === 'pickup' ? 0 : (isFreeDelivery ? 0 : STORE_CONFIG.deliveryFee);
+      const total = subtotal + shipFee;
+
+      document.getElementById('co-summary-items').innerHTML = cart.map(i => `
+        <div class="flex justify-between gap-2">
+          <span class="truncate">${i.qty}&times; ${escAttr(i.name)} (${escAttr(i.subtitle)})</span>
+          <span class="font-semibold text-[#1a1918] shrink-0">$${i.price * i.qty}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('co-subtotal').textContent = `$${subtotal}`;
+      document.getElementById('co-ship-label').textContent = fulfillmentMode === 'pickup' ? 'Brampton Pickup' : 'GTA Delivery';
+      document.getElementById('co-ship-fee').textContent = shipFee === 0 ? 'FREE' : `$${shipFee}`;
+      document.getElementById('co-total').textContent = `$${total}`;
+      document.getElementById('opt-delivery-sub').textContent = isFreeDelivery ? 'FREE (Order $200+)' : `$${STORE_CONFIG.deliveryFee} flat (Free $200+)`;
+
+      const addrWrap = document.getElementById('delivery-address-fields');
+      const addrInput = document.getElementById('co-address');
+      if (fulfillmentMode === 'pickup') {
+        addrWrap.classList.add('hidden');
+        addrInput.required = false;
+      } else {
+        addrWrap.classList.remove('hidden');
+        addrInput.required = true;
+      }
+
+      document.querySelectorAll('.fulfill-btn').forEach(btn => {
+        const active = btn.dataset.mode === fulfillmentMode;
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('border-[#b91c1c]', active);
+        btn.classList.toggle('bg-[#b91c1c]/5', active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-[#e7dfd5]', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    function openCheckout() {
+      closeBag();
+      checkoutForm.classList.remove('hidden');
+      checkoutSuccess.classList.add('hidden');
+      document.getElementById('checkout-title').textContent = 'Checkout';
+      updateCheckoutSummary();
+      checkoutModal.classList.remove('hidden');
+    }
+
+    function closeCheckout() {
+      checkoutModal.classList.add('hidden');
+    }
+
+    openCheckoutBtn.addEventListener('click', openCheckout);
+    document.getElementById('close-checkout-btn').addEventListener('click', closeCheckout);
+    document.getElementById('opt-delivery').addEventListener('click', () => { fulfillmentMode = 'delivery'; updateCheckoutSummary(); });
+    document.getElementById('opt-pickup').addEventListener('click', () => { fulfillmentMode = 'pickup'; updateCheckoutSummary(); });
+
+    checkoutForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('co-name').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const address = document.getElementById('co-address').value.trim();
+      const city = document.getElementById('co-city').value;
+      const win = document.getElementById('co-window').value;
+      const payment = document.querySelector('input[name="co-payment"]:checked').value;
+      const notes = document.getElementById('co-notes').value.trim();
+
+      const subtotal = getCartSubtotal();
+      const shipFee = fulfillmentMode === 'pickup' ? 0 : (subtotal >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee);
+      const total = subtotal + shipFee;
+      const orderId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+      const itemLines = cart.map(i => `- ${i.qty}x ${i.name} (${i.subtitle}) — $${i.price * i.qty}`).join('\n');
+      const fulfillLine = fulfillmentMode === 'pickup'
+        ? 'Fulfillment: Brampton Pickup (FREE)'
+        : `Fulfillment: GTA Delivery — ${address}, ${city} (${win})`;
+
+      lastOrderText = [
+        `THE CLEARANCE CLUB — ORDER #${orderId}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        fulfillLine,
+        `Payment: ${payment}`,
+        notes ? `Notes: ${notes}` : null,
+        '',
+        'Items:',
+        itemLines,
+        '',
+        `Subtotal: $${subtotal}`,
+        `Delivery: ${shipFee === 0 ? 'FREE' : '$' + shipFee}`,
+        `Total: $${total} CAD`
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('confirm-order-id').textContent = orderId;
+      document.getElementById('confirm-summary-text').textContent = lastOrderText;
+      document.getElementById('confirm-whatsapp-btn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastOrderText)}`;
+
+      checkoutForm.classList.add('hidden');
+      checkoutSuccess.classList.remove('hidden');
+      document.getElementById('checkout-title').textContent = 'Order Confirmed';
+
+      cart = [];
+      saveCart();
+      renderBag();
+      refreshGrids();
+    });
+
+    document.getElementById('copy-order-btn').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastOrderText).then(() => showToast('Order summary copied'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = lastOrderText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Order summary copied');
+      }
+    });
+
+    document.getElementById('done-order-btn').addEventListener('click', closeCheckout);
+
+    /* ---------------- Bag buttons (delegated, cards re-render) ---------------- */
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-bag]');
+      if (addBtn) {
+        addToCart({
+          id: addBtn.dataset.bagId,
+          name: addBtn.dataset.bagName,
+          subtitle: addBtn.dataset.bagSub || '',
+          price: Number(addBtn.dataset.bagPrice) || 0,
+          img: addBtn.dataset.bagImg || ''
+        });
+        return;
+      }
+      const decBtn = e.target.closest('[data-bag-dec]');
+      if (decBtn) { updateCartQty(decBtn.dataset.bagDec, -1); return; }
+      const incBtn = e.target.closest('[data-bag-inc]');
+      if (incBtn) { updateCartQty(incBtn.dataset.bagInc, 1); return; }
+    });
+
+    /* ---------------- Sticky claim bar: show only after scrolling past the hero ---------------- */
     const stickyBar = document.getElementById('sticky-claim-bar');
     const heroEl = document.getElementById('hero');
     function updateStickyBar() {
@@ -1589,8 +2277,11 @@
     window.addEventListener('scroll', updateStickyBar, { passive: true });
     updateStickyBar();
 
+    loadCart();
     renderHeroes();
     renderCatalog();
+    renderBag();
+    initGate();
     updateCountdown();
     setInterval(updateCountdown, 30000);
 
