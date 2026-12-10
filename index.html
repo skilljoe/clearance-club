@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Clearance Club — Members-Only Brand-Name Overstock | Brampton &amp; GTA</title>
   <meta name="description" content="Members-only store for brand-name winter overstock, up to 53% off retail. Add to your bag and check out for Brampton pickup or GTA delivery, $20 flat, free over $200." />
-  <meta name="keywords" content="Toronto winter jacket pop-up, Brampton clearance shop, The North Face Nuptse deal Toronto, Barbour jacket Brampton, GTA winter overstock, Shoppers World Brampton pop-up, The Clearance Club" />
+  <meta name="keywords" content="Toronto winter jacket shop, Brampton clearance shop, The North Face Nuptse deal Toronto, Barbour jacket Brampton, GTA winter overstock, Shoppers World Brampton, The Clearance Club" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://clearanceclub.org/" />
   <meta property="og:type" content="website" />
@@ -29,7 +29,7 @@
       {
         "@type": "ClothingStore",
         "name": "The Clearance Club",
-        "description": "Toronto and Brampton pop-up shop selling brand-name winter overstock, up to 53% off retail.",
+        "description": "Toronto and Brampton members-only store selling brand-name winter overstock, up to 53% off retail.",
         "telephone": "+1-647-803-5244",
         "priceRange": "$10 - $199 CAD",
         "paymentAccepted": "Cash, Interac e-Transfer",
@@ -90,9 +90,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="tailwind.css" />
   <style>
-    #featured, #catalog, #bundles, #flash-sale, #faq { scroll-margin-top: 90px; }
+    #featured, #catalog, #bundles, #flash-sale, #faq, #vip { scroll-margin-top: 90px; }
     #catalog-grid.compact { gap: 0.75rem; }
     #catalog-grid.compact article h3 { font-size: 1rem; line-height: 1.3; }
     #catalog-grid.compact article .p-5 { padding: 0.75rem; }
@@ -291,42 +291,24 @@
 
       <!-- Clean Single-Line Nav -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534e]" aria-label="Page sections">
-        <a href="#featured" class="hover:text-[#1a1918] transition-colors">The Drop</a>
+        <a href="#featured" class="hover:text-[#1a1918] transition-colors">Top Picks</a>
         <a href="#catalog" class="hover:text-[#1a1918] transition-colors">Full Rack</a>
         <a href="#bundles" class="hover:text-[#1a1918] transition-colors">Bundles</a>
         <a href="#how-it-works" class="hover:text-[#1a1918] transition-colors">How It Works</a>
-        <a href="#flash-sale" class="hover:text-[#1a1918] transition-colors">Flash Sale</a>
-        <a href="#popup" class="hover:text-[#1a1918] transition-colors">Pop-Up</a>
       </nav>
 
-      <!-- Lock Store + Bag -->
-      <button
-        id="lock-store-btn"
-        type="button"
-        title="Lock store"
-        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#e7dfd5] bg-white hover:border-[#1a1918]/40 text-xs font-medium text-[#57534e] transition-colors shrink-0"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        <span>Lock</span>
-      </button>
+      <!-- Bag -->
 
       <button
         id="open-bag-btn"
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-[#e7dfd5] hover:border-[#1a1918] text-xs sm:text-sm font-semibold text-[#1a1918] transition-colors shrink-0"
+        class="btn-crimson inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold shrink-0"
       >
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
         <span class="hidden sm:inline">Bag</span>
-        <span id="header-bag-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#b91c1c] text-white text-xs font-bold">0</span>
+        <span id="header-bag-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#b91c1c] text-xs font-bold">0</span>
       </button>
 
-      <!-- Direct WhatsApp CTA -->
-      <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20an%20item%20from%20the%20winter%20drop." target="_blank" rel="noopener noreferrer" class="btn-crimson inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold shrink-0">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-        </svg>
-        <span class="hidden sm:inline">Claim on WhatsApp</span>
-      </a>
     </div>
   </header>
 
@@ -338,7 +320,7 @@
           <div class="lg:col-span-5 space-y-4 sm:space-y-6">
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#b91c1c]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#b91c1c]"></span>
-              <span>Brampton &amp; GTA Pop-Up</span>
+              <span>Members-Only Store &middot; Brampton &amp; GTA</span>
             </div>
 
             <h1 class="font-serif-display text-4xl sm:text-6xl font-bold leading-[0.98] text-[#1a1918]">
@@ -619,12 +601,32 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$25</div>
-              <button type="button" data-add-bag data-bag-id="bundle-3pc" data-bag-name="Starter Pack — 3 pieces" data-bag-sub="Pick any 3 rack pieces" data-bag-price="25" data-bag-img="images/bundle_3pc.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Dept</span>
+                  <select class="bundle-dept w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="Women's">Women's</option>
+                    <option value="Men's">Men's</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Size</span>
+                  <select class="bundle-size w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" data-add-bag data-bag-id="bundle-3pc" data-bag-name="Starter Pack — 3 pieces" data-bag-sub="Pick any 3 rack pieces" data-bag-price="25" data-bag-img="images/bundle_3pc.jpg" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Add to bag
               </button>
-              <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%203-piece%20bundle%20(%2425)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
-                Claim this
-              </a>
             </div>
           </div>
 
@@ -641,12 +643,32 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$40</div>
-              <button type="button" data-add-bag data-bag-id="bundle-5pc" data-bag-name="5-Piece Bundle" data-bag-sub="Best Value · $8 a piece" data-bag-price="40" data-bag-img="images/bundle_5pc.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Dept</span>
+                  <select class="bundle-dept w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="Women's">Women's</option>
+                    <option value="Men's">Men's</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Size</span>
+                  <select class="bundle-size w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" data-add-bag data-bag-id="bundle-5pc" data-bag-name="5-Piece Bundle" data-bag-sub="Best Value · $8 a piece" data-bag-price="40" data-bag-img="images/bundle_5pc.jpg" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Add to bag
               </button>
-              <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%205-piece%20bundle%20(%2440)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
-                Claim this
-              </a>
             </div>
           </div>
 
@@ -660,12 +682,32 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$48</div>
-              <button type="button" data-add-bag data-bag-id="bundle-tops6" data-bag-name="6-Piece Tops Bundle" data-bag-sub="Tops Edit · Six brand-name tops" data-bag-price="48" data-bag-img="images/bundle_tops6.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Dept</span>
+                  <select class="bundle-dept w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="Women's">Women's</option>
+                    <option value="Men's">Men's</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Size</span>
+                  <select class="bundle-size w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" data-add-bag data-bag-id="bundle-tops6" data-bag-name="6-Piece Tops Bundle" data-bag-sub="Tops Edit · Six brand-name tops" data-bag-price="48" data-bag-img="images/bundle_tops6.jpg" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Add to bag
               </button>
-              <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%206-piece%20tops%20bundle%20(%2448)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
-                Claim this
-              </a>
             </div>
           </div>
 
@@ -679,12 +721,32 @@
             </div>
             <div class="pt-4 border-t border-[#f2ece3]">
               <div class="text-3xl font-bold text-[#b91c1c] mb-4">$35</div>
-              <button type="button" data-add-bag data-bag-id="bundle-mystery" data-bag-name="5-Piece Mystery Bag" data-bag-sub="Curated Pull · Send your size" data-bag-price="35" data-bag-img="images/bundle_mystery.jpg" class="btn-outline w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold mb-2.5">
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Dept</span>
+                  <select class="bundle-dept w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="Women's">Women's</option>
+                    <option value="Men's">Men's</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="block text-[11px] font-semibold text-[#78716c] mb-1">Size</span>
+                  <select class="bundle-size w-full px-3 py-2 rounded-xl bg-white border border-[#e7dfd5] text-xs font-semibold text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
+                    <option value="Mix" selected>Mix</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="button" data-add-bag data-bag-id="bundle-mystery" data-bag-name="5-Piece Mystery Bag" data-bag-sub="Curated Pull · Send your size" data-bag-price="35" data-bag-img="images/bundle_mystery.jpg" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
                 Add to bag
               </button>
-              <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20the%205-piece%20mystery%20bag%20(%2435)." target="_blank" rel="noopener noreferrer" class="btn-crimson w-full inline-flex items-center justify-center py-2.5 px-4 text-sm font-semibold">
-                Claim this
-              </a>
             </div>
           </div>
         </div>
@@ -736,6 +798,13 @@
             <p class="text-sm leading-relaxed text-[#57534e]">Brampton pickup is free. GTA delivery is $20 flat, free on orders over $200. Once an item sells, it shows as sold and is removed from the shop.</p>
           </div>
         </div>
+
+        <div class="mt-10 flex justify-center">
+          <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%20have%20a%20question%20about%20an%20item." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#e7dfd5] bg-white text-sm font-semibold text-[#1a1918] hover:border-[#1a1918] transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            Questions? Chat with us on WhatsApp
+          </a>
+        </div>
       </div>
     </section>
 
@@ -785,8 +854,8 @@
       </div>
     </section>
 
-    <!-- 6. POP-UP + VIP DROP CAPTURE FUNNEL -->
-    <section id="popup" class="py-14 sm:py-20">
+    <!-- 6. VIP DROP CAPTURE FUNNEL -->
+    <section id="vip" class="py-14 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         <div class="editorial-card p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-3">
@@ -795,11 +864,11 @@
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <span>In-Person Pop-Up &amp; VIP Drop Alerts</span>
+              <span>VIP Drop Alerts</span>
             </div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#1a1918]">Shoppers World Brampton</h2>
             <p class="text-sm sm:text-base text-[#57534e]">
-              Date to be confirmed. Tell us what you shop for and we'll send you the confirmed pop-up date plus early access before Friday's 8 PM flash sale. VIPs also get the new store password first whenever fresh stock lands and the code rotates.
+              Our Shoppers World Brampton opening date is to be confirmed. Tell us what you shop for and we'll send you the confirmed date plus early access before Friday's 8 PM flash sale. VIPs also get the new store password first whenever fresh stock lands and the code rotates.
             </p>
             <div class="pt-1 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-[#78716c]">
               <span>First dibs on your size</span>
@@ -838,7 +907,7 @@
                 <input id="vip-contact" type="text" required placeholder="e.g. 647-555-0199 or you@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d6ccc0] text-sm text-[#1a1918] placeholder:text-[#a8a29e] focus:outline-none focus:border-[#b91c1c]" />
               </div>
               <button type="submit" class="btn-crimson w-full py-3 px-5 text-sm font-semibold">
-                Join VIP Drop &amp; Pop-Up List
+                Join VIP Drop List
               </button>
             </form>
 
@@ -910,6 +979,10 @@
         </a>
         <a href="https://instagram.com/clearanceclubca" target="_blank" rel="noopener noreferrer" class="hover:text-[#b91c1c] transition-colors">
           Instagram @clearanceclubca
+        </a>
+        <a href="https://wa.me/16478035244?text=Hi%20The%20Clearance%20Club%2C%20I%27d%20like%20to%20claim%20an%20item." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#b91c1c] transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          WhatsApp
         </a>
         <button id="footer-lock-btn" type="button" class="hover:text-[#b91c1c] transition-colors underline">Lock Store</button>
         <span class="text-[#57534e]">Brampton pickup</span>
@@ -1083,7 +1156,7 @@
           type="submit"
           class="w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white text-sm font-semibold shadow-sm transition-colors"
         >
-          Place Order
+          Confirm &amp; Send Order on WhatsApp
         </button>
       </form>
 
@@ -1096,7 +1169,7 @@
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Order Created</p>
           <h3 class="font-serif-display text-2xl font-bold text-[#1a1918]">Order #<span id="confirm-order-id">CC-1001</span></h3>
           <p class="text-sm text-[#57534e] mt-1">
-            Tap below to send your itemized order straight to our WhatsApp so we lock in your pieces and delivery window.
+            Your WhatsApp message is ready &mdash; tap Send in WhatsApp to lock in your items.
           </p>
         </div>
 
@@ -1110,11 +1183,11 @@
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white text-sm font-semibold shadow-sm transition-colors"
           >
-            Send Order on WhatsApp (647-803-5244)
+            Re-open WhatsApp
           </a>
           <div class="grid grid-cols-2 gap-2.5">
             <button id="copy-order-btn" type="button" class="py-2.5 px-4 rounded-full border border-[#e7dfd5] hover:border-[#1a1918] text-xs font-semibold text-[#1a1918] transition-colors">
-              Copy Receipt
+              Copy Order Details
             </button>
             <button id="done-order-btn" type="button" class="py-2.5 px-4 rounded-full bg-[#1a1918] text-white text-xs font-semibold">
               Back to Store
@@ -1125,13 +1198,46 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW / LIGHTBOX
+       ========================================================= -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-white border border-[#e7dfd5] rounded-3xl shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#efe9e0]">
+        <p id="qv-brand" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78716c]"></p>
+        <button id="close-quickview-btn" type="button" aria-label="Close quick view" class="w-9 h-9 rounded-full hover:bg-[#faf7f2] flex items-center justify-center text-[#1a1918] text-xl font-semibold">&times;</button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="relative bg-white border border-[#efe9e0] rounded-2xl overflow-hidden">
+          <img id="qv-img" src="" alt="" class="w-full h-auto max-h-[420px] object-contain" />
+          <span id="qv-badge" class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 text-[#1a1918] text-[11px] font-semibold shadow-sm hidden">1/2</span>
+          <button type="button" id="qv-prev" aria-label="Previous photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none hidden">&lsaquo;</button>
+          <button type="button" id="qv-next" aria-label="Next photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none hidden">&rsaquo;</button>
+        </div>
+        <div id="qv-thumbs" class="flex items-center gap-2 overflow-x-auto"></div>
+        <div>
+          <h3 id="qv-name" class="font-serif-display text-2xl font-bold text-[#1a1918] leading-snug"></h3>
+          <p id="qv-meta" class="text-sm text-[#57534e] mt-1"></p>
+          <div id="qv-sizes" class="flex flex-wrap items-center gap-1.5 mt-3"></div>
+          <div id="qv-colours" class="flex flex-wrap items-center gap-1.5 mt-2"></div>
+          <div class="flex items-baseline gap-2.5 mt-3.5">
+            <span id="qv-price" class="text-2xl font-bold text-[#b91c1c]"></span>
+            <span id="qv-retail" class="text-sm line-through text-[#78716c]"></span>
+          </div>
+          <p id="qv-stock" class="text-xs font-semibold text-[#78716c] mt-1"></p>
+        </div>
+        <button id="qv-add-btn" type="button" class="btn-crimson w-full py-3.5 px-5 text-sm font-semibold">Add to bag</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-[#1a1918] text-[#faf7f2] text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10" role="status" aria-live="polite"></div>
+  <div id="toast" class="fixed bottom-20 md:bottom-4 right-4 z-50 hidden max-w-sm bg-[#1a1918] text-[#faf7f2] text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10" role="status" aria-live="polite"></div>
 
   <script>
     const HERO_ITEMS = [
       {
-        id: 'tnf-nuptse',
+        id: 'c-tnf-retro-nup-jkt-m-blk',
         brand: 'The North Face',
         name: '1996 Retro Nuptse (Black)',
         dept: 'mens',
@@ -1143,7 +1249,7 @@
         img: 'images/card_nuptse.jpg'
       },
       {
-        id: 'barbour-quilted',
+        id: 'c-barbour-quilt-jkt-l-blk',
         brand: 'Barbour',
         name: 'Liddesdale Quilted Jacket (Black)',
         dept: 'mens',
@@ -1155,7 +1261,7 @@
         img: 'images/card_barbour.jpg'
       },
       {
-        id: 'levis-sherpa',
+        id: 'c-levis-sherpa-jkt-m-tan',
         brand: "Levi's",
         name: 'Sherpa Trucker (Tan)',
         dept: 'mens',
@@ -1167,7 +1273,7 @@
         img: 'images/card_levis.jpg'
       },
       {
-        id: 'hunter-rain',
+        id: 'c-hunter-long-rain-m-blk',
         brand: 'Hunter',
         name: 'Long Rain Coat (Black)',
         dept: 'womens',
@@ -1179,7 +1285,7 @@
         img: 'images/card_hunter.jpg'
       },
       {
-        id: 'lole-down',
+        id: 'c-lole-down-jacket-s-blk',
         brand: 'Lole',
         name: 'Packable Down Jacket (Black)',
         dept: 'womens',
@@ -1191,7 +1297,7 @@
         img: 'images/card_lole.jpg'
       },
       {
-        id: 'vince-camuto',
+        id: 'c-vince-c-wool-blend-m-dbn',
         brand: 'Vince Camuto',
         name: 'Wool Blend Coat (Dark Brown)',
         dept: 'womens',
@@ -1203,7 +1309,7 @@
         img: 'images/card_vince.jpg'
       },
       {
-        id: 'benson-cashmere',
+        id: 'c-benson-cshmr-top-m-blk',
         brand: 'Benson',
         name: 'Cashmere Crew Sweater (Black)',
         dept: 'mens',
@@ -1215,7 +1321,7 @@
         img: 'images/card_benson.jpg'
       },
       {
-        id: 'lanvin-qzip',
+        id: 'c-lanvn-csm-1-4-zip-l-gry',
         brand: 'Lanvin Collection',
         name: 'Cashmere Quarter-Zip (Grey)',
         dept: 'mens',
@@ -1227,7 +1333,7 @@
         img: 'images/card_lanvin.jpg'
       },
       {
-        id: 'bench-parka',
+        id: 'c-bench-eco-parka-xl-gry',
         brand: 'Bench',
         name: 'Eco Parka (Grey)',
         dept: 'mens',
@@ -1239,7 +1345,7 @@
         img: 'images/card_bench.jpg'
       },
       {
-        id: 'wp-overcoat',
+        id: 'c-wp-twill-overcoat-m-blk',
         brand: 'Weatherproof',
         name: 'Twill Overcoat (Black)',
         dept: 'mens',
@@ -1251,7 +1357,7 @@
         img: 'images/card_wp_overcoat.jpg'
       },
       {
-        id: 'vans-mcavoy',
+        id: 'c-vans-mcavoy-jkt-xxl-blk',
         brand: 'Vans',
         name: 'McAvoy Jacket (Black)',
         dept: 'mens',
@@ -1263,7 +1369,7 @@
         img: 'images/card_vans.jpg'
       },
       {
-        id: 'wp-puffer',
+        id: 'c-wp-puffer-jkt-xl-blk',
         brand: 'Weatherproof',
         name: 'Puffer Jacket (Black)',
         dept: 'mens',
@@ -1275,7 +1381,7 @@
         img: 'images/card_wp_puffer.jpg'
       },
       {
-        id: 'carhartt-hoodie',
+        id: 'c-ch-zip-hdy-xl-blu',
         brand: 'Carhartt',
         name: 'Full-Zip Hoodie (Blue)',
         dept: 'mens',
@@ -1331,10 +1437,40 @@
       const dots = views.length > 1
         ? `<div data-view-dots class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5" aria-hidden="true">${views.map((_, i) => `<span data-dot="${i}" class="block w-1.5 h-1.5 rounded-full ${i === 0 ? 'bg-[#1a1918]' : 'bg-[#1a1918]/25'}"></span>`).join('')}</div>`
         : '';
-      const extra = views.length > 1
-        ? ` data-views='${escAttr(JSON.stringify(views))}' data-view-idx="0" title="Tap for another view" style="cursor:pointer"`
+      const badge = views.length > 1
+        ? `<span data-view-badge class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/95 text-[#1a1918] text-[11px] font-semibold shadow-sm">1/${views.length}</span>`
         : '';
-      return `<div class="relative"><img src="${views[0]}" alt="${escAttr(alt)}" class="w-full h-auto aspect-[4/3] object-contain" loading="lazy"${extra} />${dots}</div>`;
+      const arrows = views.length > 1
+        ? `<button type="button" data-view-arrow="-1" aria-label="Previous photo" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none">&lsaquo;</button><button type="button" data-view-arrow="1" aria-label="Next photo" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 text-[#1a1918] shadow-md flex items-center justify-center text-lg font-bold leading-none">&rsaquo;</button>`
+        : '';
+      const extra = views.length > 1
+        ? ` data-views='${escAttr(JSON.stringify(views))}' data-view-idx="0" data-qv-id="${escAttr(it.id)}" title="Tap to view larger" style="cursor:pointer"`
+        : ` data-qv-id="${escAttr(it.id)}" title="Tap to view larger" style="cursor:pointer"`;
+      return `<div class="relative"><img src="${views[0]}" alt="${escAttr(alt)}" class="w-full h-auto aspect-[4/3] object-contain" loading="lazy"${extra} />${dots}${badge}${arrows}</div>`;
+    }
+
+    // Switch a card photo to a given view index (wraps), keeping its dots
+    // and 1/N badge in sync. Used by the on-card arrows.
+    function setCardView(img, idx) {
+      try {
+        const views = JSON.parse(img.dataset.views || '[]');
+        if (!views.length) return;
+        const next = ((idx % views.length) + views.length) % views.length;
+        img.dataset.viewIdx = String(next);
+        img.src = views[next];
+        const wrap = img.parentElement;
+        if (wrap) {
+          const dotsWrap = wrap.querySelector('[data-view-dots]');
+          if (dotsWrap) {
+            dotsWrap.querySelectorAll('[data-dot]').forEach(d => {
+              const on = Number(d.dataset.dot) === next;
+              d.className = 'block w-1.5 h-1.5 rounded-full ' + (on ? 'bg-[#1a1918]' : 'bg-[#1a1918]/25');
+            });
+          }
+          const badge = wrap.querySelector('[data-view-badge]');
+          if (badge) badge.textContent = (next + 1) + '/' + views.length;
+        }
+      } catch (_) {}
     }
 
     function heroVariants(hero) {
@@ -1453,7 +1589,7 @@
           </div>
 
           <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
-            <button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+            <button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" data-bag-max="${sel.qty || 1}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
               ${bagLabel(sel.id, sizeShort(sel))}
             </button>
             <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
@@ -1693,7 +1829,7 @@
           </div>
 
           <div class="px-5 pb-5 sm:px-6 sm:pb-6 flex gap-2.5">
-            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
+            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" data-bag-max="${item.qty || 1}" class="btn-crimson flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
               ${bagLabel(item.id, sizeShort(item))}
             </button>
             <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 inline-flex items-center justify-center py-2.5 px-3 text-sm font-semibold text-center">
@@ -1938,7 +2074,7 @@
       setCatType('all');
     });
 
-    /* ---------------- VIP Drop & Pop-Up Capture Funnel ---------------- */
+    /* ---------------- VIP Drop Capture Funnel ---------------- */
     const vipForm = document.getElementById('vip-capture-form');
     const vipConf = document.getElementById('vip-confirmation');
     const vipSummary = document.getElementById('vip-summary');
@@ -1953,7 +2089,7 @@
       if (!contact) return;
 
       vipSummary.textContent = `Noted for ${dept} (${size}) via ${contact}. Tap below to lock in early WhatsApp alerts.`;
-      const waMsg = `Hi The Clearance Club! Please add me to the VIP Drop & Shoppers World Brampton pop-up alert list. Shopping for: ${dept}, ${size}. Contact: ${contact}`;
+      const waMsg = `Hi The Clearance Club! Please add me to the VIP Drop & Shoppers World Brampton alert list. Shopping for: ${dept}, ${size}. Contact: ${contact}`;
       vipWaHandoff.href = `https://wa.me/16478035244?text=${encodeURIComponent(waMsg)}`;
 
       vipForm.classList.add('hidden');
@@ -2043,7 +2179,8 @@
       gateInput.focus();
     });
 
-    document.getElementById('lock-store-btn').addEventListener('click', lockStore);
+    const headerLockBtn = document.getElementById('lock-store-btn');
+    if (headerLockBtn) headerLockBtn.addEventListener('click', lockStore);
     document.getElementById('footer-lock-btn').addEventListener('click', lockStore);
 
     /* ---------------- Shopping bag / cart ---------------- */
@@ -2079,12 +2216,27 @@
       return cart.reduce((sum, item) => sum + item.qty, 0);
     }
 
+    // Stock cap: single pieces are capped at their catalog qty (usually 1);
+    // bundles carry no cap. Legacy cart entries without maxQty fall back to
+    // the catalog qty for their id, so old saved bags still cap correctly.
+    function stockCap(item) {
+      if (Number.isFinite(item.maxQty)) return item.maxQty;
+      const cat = CATALOG_ITEMS.find(c => c.id === item.id);
+      return cat ? (cat.qty || 1) : Infinity;
+    }
+
     function addToCart(entry) {
+      const cap = stockCap(entry);
       const existing = cart.find(i => i.id === entry.id);
       if (existing) {
+        if (existing.qty >= cap) {
+          showToast(cap === 1 ? 'Only 1 available' : `Only ${cap} available`);
+          renderBag();
+          return;
+        }
         existing.qty += 1;
       } else {
-        cart.push({ ...entry, qty: 1 });
+        cart.push({ ...entry, qty: 1, maxQty: cap });
       }
       saveCart();
       renderBag();
@@ -2095,6 +2247,14 @@
     function updateCartQty(id, delta) {
       const idx = cart.findIndex(i => i.id === id);
       if (idx === -1) return;
+      if (delta > 0) {
+        const cap = stockCap(cart[idx]);
+        if (cart[idx].qty >= cap) {
+          showToast(cap === 1 ? 'Only 1 available' : `Only ${cap} available`);
+          renderBag();
+          return;
+        }
+      }
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveCart();
@@ -2144,7 +2304,10 @@
         return;
       }
 
-      bagItemsEl.innerHTML = cart.map(item => `
+      bagItemsEl.innerHTML = cart.map(item => {
+        const cap = stockCap(item);
+        const atCap = Number.isFinite(cap) && item.qty >= cap;
+        return `
         <div class="flex items-center gap-3.5 bg-white border border-[#e7dfd5] rounded-2xl p-3">
           ${item.img
             ? `<img src="${item.img}" alt="${escAttr(item.name)}" class="w-16 h-16 rounded-xl object-contain bg-white border border-[#efe9e0] p-1 shrink-0" />`
@@ -2153,17 +2316,19 @@
           <div class="flex-1 min-w-0">
             <p class="text-sm font-bold text-[#1a1918] truncate">${escAttr(item.name)}</p>
             <p class="text-xs text-[#78716c]">${escAttr(item.subtitle)}</p>
+            ${atCap ? `<p class="text-[11px] font-semibold text-[#b91c1c] mt-0.5">Max in bag &mdash; only ${cap} available</p>` : ''}
             <div class="mt-2 flex items-center justify-between">
               <div class="inline-flex items-center gap-2 border border-[#e7dfd5] rounded-full px-2 py-0.5 bg-[#faf7f2]">
                 <button type="button" data-bag-dec="${escAttr(item.id)}" class="text-sm font-bold text-[#1a1918] px-1 hover:text-[#b91c1c]">&minus;</button>
                 <span class="text-xs font-semibold min-w-[16px] text-center">${item.qty}</span>
-                <button type="button" data-bag-inc="${escAttr(item.id)}" class="text-sm font-bold text-[#1a1918] px-1 hover:text-[#b91c1c]">+</button>
+                <button type="button" data-bag-inc="${escAttr(item.id)}" ${atCap ? 'disabled' : ''} class="text-sm font-bold px-1 ${atCap ? 'text-[#d6cdc2] cursor-not-allowed' : 'text-[#1a1918] hover:text-[#b91c1c]'}">+</button>
               </div>
               <span class="font-serif-display font-bold text-base text-[#1a1918]">$${item.price * item.qty}</span>
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     document.getElementById('open-bag-btn').addEventListener('click', openBag);
@@ -2267,7 +2432,16 @@
 
       document.getElementById('confirm-order-id').textContent = orderId;
       document.getElementById('confirm-summary-text').textContent = lastOrderText;
-      document.getElementById('confirm-whatsapp-btn').href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastOrderText)}`;
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastOrderText)}`;
+      document.getElementById('confirm-whatsapp-btn').href = waUrl;
+      // Open WhatsApp immediately so the order actually reaches the store:
+      // new tab on desktop, same-tab navigation on mobile (browsers
+      // block window.open on small screens).
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        window.location.href = waUrl;
+      } else {
+        window.open(waUrl, '_blank', 'noopener');
+      }
 
       checkoutForm.classList.add('hidden');
       checkoutSuccess.classList.remove('hidden');
@@ -2295,26 +2469,146 @@
 
     document.getElementById('done-order-btn').addEventListener('click', closeCheckout);
 
+    /* ---------------- Product Quick-View / Lightbox ---------------- */
+    let qvItem = null;
+    let qvViewIdx = 0;
+
+    function qvGroup(item) {
+      return CATALOG_GROUPS.find(x => x.variants.some(v => v.id === item.id)) || null;
+    }
+
+    function qvRender() {
+      if (!qvItem) return;
+      const views = viewsOf(qvItem);
+      const img = document.getElementById('qv-img');
+      img.src = views[qvViewIdx] || '';
+      img.alt = qvItem.deptLabel + ' ' + qvItem.brand + ' ' + qvItem.name;
+      const badge = document.getElementById('qv-badge');
+      if (views.length > 1) {
+        badge.classList.remove('hidden');
+        badge.textContent = (qvViewIdx + 1) + '/' + views.length;
+      } else {
+        badge.classList.add('hidden');
+      }
+      document.getElementById('qv-prev').classList.toggle('hidden', views.length <= 1);
+      document.getElementById('qv-next').classList.toggle('hidden', views.length <= 1);
+      document.getElementById('qv-thumbs').innerHTML = views.map((v, i) =>
+        `<button type="button" data-qv-thumb="${i}" aria-label="View ${i + 1}" class="w-16 h-16 shrink-0 rounded-xl overflow-hidden border ${i === qvViewIdx ? 'border-[#b91c1c] ring-1 ring-[#b91c1c]' : 'border-[#e7dfd5]'} bg-white p-1"><img src="${v}" alt="" class="w-full h-full object-contain" /></button>`
+      ).join('');
+      document.getElementById('qv-brand').textContent = qvItem.brand;
+      document.getElementById('qv-name').textContent = qvItem.name;
+      document.getElementById('qv-meta').textContent = [qvItem.size, qvItem.colour].filter(Boolean).join(' \u00b7 ');
+      document.getElementById('qv-price').textContent = fmtMoney(qvItem.price);
+      document.getElementById('qv-retail').textContent = qvItem.retail ? fmtMoney(qvItem.retail) : '';
+      const cap = stockCap(qvItem);
+      const inBag = cart.find(i => i.id === qvItem.id);
+      const atCap = Number.isFinite(cap) && inBag && inBag.qty >= cap;
+      document.getElementById('qv-stock').textContent = Number.isFinite(cap)
+        ? (cap === 1 ? 'Only 1 available' : cap + ' available') : '';
+      const addBtn = document.getElementById('qv-add-btn');
+      addBtn.textContent = atCap ? 'Max in bag'
+        : (inBag ? `In Bag (${inBag.qty}) \u00b7 Add another` : `Add to bag \u00b7 ${sizeShort(qvItem)}`);
+      addBtn.disabled = !!atCap;
+      addBtn.classList.toggle('opacity-50', !!atCap);
+      addBtn.classList.toggle('cursor-not-allowed', !!atCap);
+      const g = qvGroup(qvItem);
+      const sizesEl = document.getElementById('qv-sizes');
+      const coloursEl = document.getElementById('qv-colours');
+      if (g && g.sizes.length > 1) {
+        sizesEl.innerHTML = '<span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Size</span>' + g.sizes.map(sk => {
+          const v = g.variants.find(x => x.sizeKey === sk);
+          return `<button type="button" data-qv-size="${sk}" aria-pressed="${v.id === qvItem.id}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${v.id === qvItem.id ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'}">${v.size.replace(/^Size /, '')}</button>`;
+        }).join('');
+      } else {
+        sizesEl.innerHTML = '';
+      }
+      if (g && g.colours.length > 1) {
+        coloursEl.innerHTML = '<span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Colour</span>' + g.colours.map(c => {
+          return `<button type="button" data-qv-colour="${c}" aria-pressed="${c === qvItem.colour}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${c === qvItem.colour ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'}">${c}</button>`;
+        }).join('');
+      } else {
+        coloursEl.innerHTML = '';
+      }
+    }
+
+    function openQuickView(id) {
+      const item = CATALOG_ITEMS.find(c => c.id === id);
+      if (!item) return;
+      qvItem = item;
+      qvViewIdx = 0;
+      qvRender();
+      document.getElementById('quickview-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+      qvItem = null;
+    }
+
+    const qvModal = document.getElementById('quickview-modal');
+    qvModal.addEventListener('click', (e) => {
+      if (e.target === qvModal) { closeQuickView(); return; }
+      const thumb = e.target.closest('[data-qv-thumb]');
+      if (thumb) { qvViewIdx = Number(thumb.dataset.qvThumb); qvRender(); return; }
+      const sizeBtn = e.target.closest('[data-qv-size]');
+      if (sizeBtn && qvItem) {
+        const g = qvGroup(qvItem);
+        const next = g.variants.find(v => v.sizeKey === sizeBtn.dataset.qvSize && v.colour === qvItem.colour)
+          || g.variants.find(v => v.sizeKey === sizeBtn.dataset.qvSize);
+        if (next) { qvItem = next; qvViewIdx = 0; qvRender(); }
+        return;
+      }
+      const colourBtn = e.target.closest('[data-qv-colour]');
+      if (colourBtn && qvItem) {
+        const g = qvGroup(qvItem);
+        const next = g.variants.find(v => v.colour === colourBtn.dataset.qvColour && v.sizeKey === qvItem.sizeKey)
+          || g.variants.find(v => v.colour === colourBtn.dataset.qvColour);
+        if (next) { qvItem = next; qvViewIdx = 0; qvRender(); }
+        return;
+      }
+    });
+    document.getElementById('qv-prev').addEventListener('click', () => {
+      if (!qvItem) return;
+      const views = viewsOf(qvItem);
+      qvViewIdx = (qvViewIdx - 1 + views.length) % views.length;
+      qvRender();
+    });
+    document.getElementById('qv-next').addEventListener('click', () => {
+      if (!qvItem) return;
+      const views = viewsOf(qvItem);
+      qvViewIdx = (qvViewIdx + 1) % views.length;
+      qvRender();
+    });
+    document.getElementById('close-quickview-btn').addEventListener('click', closeQuickView);
+    document.getElementById('qv-add-btn').addEventListener('click', () => {
+      if (!qvItem) return;
+      addToCart({
+        id: qvItem.id,
+        name: qvItem.brand + ' ' + qvItem.name,
+        subtitle: [qvItem.size, qvItem.colour].filter(Boolean).join(' \u00b7 '),
+        price: qvItem.price,
+        img: pimg(qvItem),
+        maxQty: stockCap(qvItem)
+      });
+      qvRender();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && qvItem) closeQuickView();
+    });
+
     /* ---------------- Bag buttons (delegated, cards re-render) ---------------- */
     document.addEventListener('click', (e) => {
-      const viewImg = e.target.closest('img[data-views]');
+      if (e.target.closest('#quickview-modal')) return; // lightbox has its own handlers
+      const viewArrow = e.target.closest('[data-view-arrow]');
+      if (viewArrow) {
+        const wrap = viewArrow.parentElement;
+        const cardImg = wrap ? wrap.querySelector('img[data-views]') : null;
+        if (cardImg) setCardView(cardImg, Number(cardImg.dataset.viewIdx || 0) + Number(viewArrow.dataset.viewArrow));
+        return;
+      }
+      const viewImg = e.target.closest('img[data-qv-id]');
       if (viewImg) {
-        try {
-          const views = JSON.parse(viewImg.dataset.views || '[]');
-          if (views.length > 1) {
-            const next = (Number(viewImg.dataset.viewIdx || 0) + 1) % views.length;
-            viewImg.dataset.viewIdx = String(next);
-            viewImg.src = views[next];
-            const dotsWrap = viewImg.parentElement
-              ? viewImg.parentElement.querySelector('[data-view-dots]') : null;
-            if (dotsWrap) {
-              dotsWrap.querySelectorAll('[data-dot]').forEach(d => {
-                const on = Number(d.dataset.dot) === next;
-                d.className = 'block w-1.5 h-1.5 rounded-full ' + (on ? 'bg-[#1a1918]' : 'bg-[#1a1918]/25');
-              });
-            }
-          }
-        } catch (_) {}
+        openQuickView(viewImg.dataset.qvId);
         return;
       }
       const sizeBtn = e.target.closest('[data-hero-size]');
@@ -2328,13 +2622,27 @@
       }
       const addBtn = e.target.closest('[data-add-bag]');
       if (addBtn) {
-        addToCart({
+        const entry = {
           id: addBtn.dataset.bagId,
           name: addBtn.dataset.bagName,
           subtitle: addBtn.dataset.bagSub || '',
           price: Number(addBtn.dataset.bagPrice) || 0,
           img: addBtn.dataset.bagImg || ''
-        });
+        };
+        if (addBtn.dataset.bagMax) entry.maxQty = Number(addBtn.dataset.bagMax) || Infinity;
+        if (entry.id.indexOf('bundle-') === 0) {
+          // Bundle dept/size pickers live on the bundle card: fold the picks
+          // into the subtitle (shown in the bag + WhatsApp order) and into
+          // the id so different picks stay separate bag lines.
+          const card = addBtn.closest('.editorial-card');
+          const deptSel = card ? card.querySelector('.bundle-dept') : null;
+          const sizeSel = card ? card.querySelector('.bundle-size') : null;
+          const dept = deptSel ? deptSel.value : 'Mix';
+          const size = sizeSel ? sizeSel.value : 'Mix';
+          entry.subtitle = (entry.subtitle ? entry.subtitle + ' \u00b7 ' : '') + dept + ' \u00b7 Size ' + size;
+          entry.id = entry.id + '::' + dept + '::' + size;
+        }
+        addToCart(entry);
         return;
       }
       const decBtn = e.target.closest('[data-bag-dec]');
