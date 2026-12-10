@@ -87,6 +87,13 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     #featured, #catalog, #bundles, #flash-sale, #faq { scroll-margin-top: 90px; }
+    #catalog-grid.compact { gap: 0.75rem; }
+    #catalog-grid.compact article h3 { font-size: 1rem; line-height: 1.3; }
+    #catalog-grid.compact article .p-5 { padding: 0.75rem; }
+    #catalog-grid.compact article .px-5 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    #catalog-grid.compact article .pb-5 { padding-bottom: 0.75rem; }
+    #catalog-grid.compact article .text-2xl { font-size: 1.25rem; }
+    #catalog-grid.compact article a.btn-crimson { padding-top: 0.5rem; padding-bottom: 0.5rem; font-size: 0.8rem; }
     :root {
       --bg-canvas: #faf7f2;
       --bg-surface: #ffffff;
@@ -354,7 +361,7 @@
             <p class="font-serif-display text-2xl font-bold">163 pieces in the full catalog</p>
             <p class="text-sm text-white/70 mt-1">Every single piece from the men's and women's pallets, with search and filters.</p>
           </div>
-          <a href="#catalog" class="shrink-0 inline-block text-center px-6 py-2.5 rounded-full bg-[#b91c1c] text-white text-sm font-semibold hover:bg-[#991b1b] transition-colors">Browse all 163</a>
+          <a href="#catalog" id="browse-all-btn" class="shrink-0 inline-block text-center px-6 py-2.5 rounded-full bg-[#b91c1c] text-white text-sm font-semibold hover:bg-[#991b1b] transition-colors">Browse all 163</a>
         </div>
 
       </div>
@@ -387,6 +394,16 @@
               <button type="button" data-dept="womens" aria-pressed="false" class="filter-cat-dept-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">Women's (90)</button>
               <button type="button" data-dept="mens" aria-pressed="false" class="filter-cat-dept-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">Men's (73)</button>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Show featured or all pieces">
+            <span class="text-xs font-medium text-[#78716c] mr-1">Show:</span>
+            <button type="button" data-show="featured" aria-pressed="true" class="filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1a1918] text-white transition-colors">Featured</button>
+            <button type="button" data-show="all" aria-pressed="false" class="filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">All pieces</button>
+          </div>
+
+          <div id="type-filter-row" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter catalog by item type">
+            <span class="text-xs font-medium text-[#78716c] mr-1">Type:</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter catalog by category">
@@ -422,6 +439,12 @@
               Under $75
             </button>
 
+            <div class="flex items-center gap-2" role="group" aria-label="Catalog grid view">
+              <span class="text-xs font-medium text-[#78716c]">View:</span>
+              <button type="button" id="view-compact-btn" aria-pressed="true" class="view-toggle-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#1a1918] text-white transition-colors">Compact</button>
+              <button type="button" id="view-comfort-btn" aria-pressed="false" class="view-toggle-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">Comfort</button>
+            </div>
+
             <div class="flex items-center gap-2">
               <label for="catalog-sort-select" class="text-xs font-medium text-[#78716c]">Sort:</label>
               <select id="catalog-sort-select" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#faf7f2] border border-[#e7dfd5] text-[#1a1918] focus:outline-none focus:border-[#b91c1c]">
@@ -435,7 +458,7 @@
         </div>
 
         <!-- Catalog Grid -->
-        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div id="catalog-grid" class="compact grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
           <!-- Rendered by JS -->
         </div>
 
@@ -1133,6 +1156,9 @@
     let catSort = 'featured';
     let catUnder75 = false;
     let catQuery = '';
+    let catShow = 'featured';
+    let catType = 'all';
+    let catView = 'compact';
 
     const catGridEl = document.getElementById('catalog-grid');
     const catCountEl = document.getElementById('catalog-count');
@@ -1144,11 +1170,32 @@
     const catSizeButtons = document.querySelectorAll('.filter-cat-size-btn');
     const catUnder75Btn = document.getElementById('catalog-under-75-btn');
 
+    const FEATURED_KEYS = new Set(HERO_ITEMS.map(i => i.brand + '|' + i.name.replace(/\s*\([^)]*\)$/, '')));
+
+    const TYPE_ORDER = ['Jackets & Coats', 'Hoodies', 'Sweaters', 'Tops', 'Pants', 'Shorts', 'Dresses', 'Intimates', 'Sleep & Lounge', 'Swim', 'Bags', 'Other'];
+    function itemType(item) {
+      const n = item.name.toLowerCase();
+      if (/\bshorts\b/.test(n)) return 'Shorts';
+      if (n.includes('pant') || n.includes('jogger') || n.includes('legging') || n.includes('jean') || n.includes('trouser') || n.includes('slacks') || n.includes('bottoms')) return 'Pants';
+      if (n.includes('hoodie')) return 'Hoodies';
+      if (n.includes('jacket') || n.includes('coat') || n.includes('parka') || n.includes('vest') || n.includes('bomber') || n.includes('trucker') || n.includes('sherpa') || n.includes('shacket') || n.includes('blazer') || n.includes('nuptse') || n.includes('quilted') || n.includes('insulated') || n.includes('anorak') || n.includes('down')) return 'Jackets & Coats';
+      if (n.includes('sweater') || n.includes('crew') || n.includes('pullover') || n.includes('quarter-zip') || n.includes('cardigan') || n.includes('sweatshirt')) return 'Sweaters';
+      if (n.includes('tee') || n.includes('t-shirt') || n.includes('shirt') || n.includes('tank') || n.includes('blouse') || n.includes('top') || n.includes('baselayer') || n.includes('mixed media')) return 'Tops';
+      if (n.includes('dress')) return 'Dresses';
+      if (n.includes('bra') || n.includes('cup') || n.includes('leak-proof')) return 'Intimates';
+      if (n.includes('bikini') || n.includes('swim')) return 'Swim';
+      if (n.includes('pajama') || n.includes('sleep') || n.includes('lounge')) return 'Sleep & Lounge';
+      if (n.includes('bag') || n.includes('tote') || n.includes('backpack')) return 'Bags';
+      return 'Other';
+    }
+
     function getFilteredCatalog() {
       const q = catQuery.trim().toLowerCase();
       let list = CATALOG_ITEMS.filter(item => {
         if (catDept !== 'all' && item.dept !== catDept) return false;
         if (catCat !== 'all' && item.cat !== catCat) return false;
+        if (catShow === 'featured' && !FEATURED_KEYS.has(item.brand + '|' + item.name)) return false;
+        if (catType !== 'all' && itemType(item) !== catType) return false;
         if (catSize !== 'all' && item.sizeKey !== catSize) return false;
         if (catUnder75 && item.price >= 75) return false;
         if (q && !(item.brand.toLowerCase().includes(q) || item.name.toLowerCase().includes(q))) return false;
@@ -1267,6 +1314,71 @@
       renderCatalog();
     }
 
+    const catShowButtons = document.querySelectorAll('.filter-cat-show-btn');
+    const typeRowEl = document.getElementById('type-filter-row');
+    const viewCompactBtn = document.getElementById('view-compact-btn');
+    const viewComfortBtn = document.getElementById('view-comfort-btn');
+
+    const TYPE_COUNTS = {};
+    CATALOG_ITEMS.forEach(item => {
+      const t = itemType(item);
+      TYPE_COUNTS[t] = (TYPE_COUNTS[t] || 0) + 1;
+    });
+
+    function renderTypeChips() {
+      const chipClass = active => 'filter-cat-type-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' + (active ? 'bg-[#b91c1c] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c]');
+      const chips = [`<button type="button" data-type="all" aria-pressed="${catType === 'all'}" class="${chipClass(catType === 'all')}">All (${CATALOG_ITEMS.length})</button>`];
+      TYPE_ORDER.forEach(t => {
+        if (!TYPE_COUNTS[t]) return;
+        chips.push(`<button type="button" data-type="${t}" aria-pressed="${catType === t}" class="${chipClass(catType === t)}">${t} (${TYPE_COUNTS[t]})</button>`);
+      });
+      typeRowEl.querySelectorAll('.filter-cat-type-btn').forEach(b => b.remove());
+      typeRowEl.insertAdjacentHTML('beforeend', chips.join(''));
+      typeRowEl.querySelectorAll('.filter-cat-type-btn').forEach(btn => btn.addEventListener('click', () => setCatType(btn.getAttribute('data-type'))));
+    }
+
+    function setCatType(type) {
+      catType = type;
+      renderTypeChips();
+      renderCatalog();
+    }
+
+    function setCatShow(show) {
+      catShow = show;
+      catShowButtons.forEach(btn => {
+        const active = btn.getAttribute('data-show') === show;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1a1918] text-white transition-colors'
+          : 'filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors';
+      });
+      renderCatalog();
+    }
+
+    const GRID_COMPACT = 'compact grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5';
+    const GRID_COMFORT = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7';
+    function setCatView(view) {
+      catView = view;
+      catGridEl.className = view === 'compact' ? GRID_COMPACT : GRID_COMFORT;
+      [[viewCompactBtn, 'compact'], [viewComfortBtn, 'comfort']].forEach(([btn, v]) => {
+        const active = v === view;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'view-toggle-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#1a1918] text-white transition-colors'
+          : 'view-toggle-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors';
+      });
+    }
+
+    catShowButtons.forEach(btn => btn.addEventListener('click', () => setCatShow(btn.getAttribute('data-show'))));
+    viewCompactBtn.addEventListener('click', () => setCatView('compact'));
+    viewComfortBtn.addEventListener('click', () => setCatView('comfort'));
+    document.getElementById('browse-all-btn').addEventListener('click', () => setCatShow('all'));
+    renderTypeChips();
+    const FEATURED_COUNT = CATALOG_ITEMS.filter(i => FEATURED_KEYS.has(i.brand + '|' + i.name)).length;
+    catShowButtons.forEach(btn => {
+      btn.textContent = btn.getAttribute('data-show') === 'featured' ? `Featured (${FEATURED_COUNT})` : `All pieces (${CATALOG_ITEMS.length})`;
+    });
+
     catDeptButtons.forEach(btn => btn.addEventListener('click', () => setCatDept(btn.getAttribute('data-dept'))));
     catCatButtons.forEach(btn => btn.addEventListener('click', () => setCatCat(btn.getAttribute('data-cat'))));
     catSizeButtons.forEach(btn => btn.addEventListener('click', () => setCatSize(btn.getAttribute('data-size'))));
@@ -1288,6 +1400,8 @@
       setCatDept('all');
       setCatCat('all');
       setCatSize('all');
+      setCatShow('featured');
+      setCatType('all');
     });
 
     /* ---------------- VIP Drop & Pop-Up Capture Funnel ---------------- */
