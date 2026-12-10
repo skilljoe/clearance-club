@@ -1212,7 +1212,15 @@
     }
 
     function getFilteredCatalog() {
-      const q = catQuery.trim().toLowerCase();
+      const rawQ = catQuery.trim().toLowerCase().replace(/\blazy\b/g, 'lounge');
+      const words = rawQ.split(/\s+/).filter(Boolean);
+      CATALOG_ITEMS.forEach(item => {
+        item._hay = (item.brand + ' ' + item.name + ' ' + itemType(item) + ' ' + (item.colour || '') + ' ' + item.size + ' ' + item.deptLabel).toLowerCase();
+      });
+      const freq = {};
+      words.forEach(w => {
+        freq[w] = CATALOG_ITEMS.filter(item => item._hay.includes(w)).length || 1;
+      });
       let list = CATALOG_ITEMS.filter(item => {
         if (catDept !== 'all' && item.dept !== catDept) return false;
         if (catCat !== 'all' && item.cat !== catCat) return false;
@@ -1220,7 +1228,13 @@
         if (catType !== 'all' && itemType(item) !== catType) return false;
         if (catSize !== 'all' && item.sizeKey !== catSize) return false;
         if (catUnder75 && item.price >= 75) return false;
-        if (q && !(item.brand.toLowerCase().includes(q) || item.name.toLowerCase().includes(q))) return false;
+        if (words.length) {
+          const matched = words.filter(w => item._hay.includes(w));
+          if (matched.length === 0) return false;
+          item._qscore = matched.reduce((s, w) => s + 1 / freq[w], 0);
+        } else {
+          item._qscore = 0;
+        }
         return true;
       });
       if (catSort === 'price-asc') {
@@ -1229,6 +1243,9 @@
         list = [...list].sort((a, b) => b.price - a.price);
       } else if (catSort === 'discount') {
         list = [...list].sort((a, b) => getDiscountPct(b.retail, b.price) - getDiscountPct(a.retail, a.price));
+      }
+      if (words.length) {
+        list = [...list].sort((a, b) => (b._qscore || 0) - (a._qscore || 0));
       }
       return list;
     }
