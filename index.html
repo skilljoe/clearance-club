@@ -1509,8 +1509,18 @@
     catUnder75Btn.addEventListener('click', () => setCatUnder75(!catUnder75));
     catSearchEl.addEventListener('input', (e) => {
       catQuery = e.target.value;
-      if (catQuery.trim() && catShow === 'featured') setCatShow('all');
-      else renderCatalog();
+      if (catQuery.trim()) {
+        // A search is a fresh pricing check across the whole rack: clear
+        // every filter that could silently hide the item, same as the
+        // Featured -> Shop all flip. Button states clear with them.
+        if (catShow === 'featured') setCatShow('all');
+        if (catDept !== 'all') setCatDept('all');
+        if (catCat !== 'all') setCatCat('all');
+        if (catType !== 'all') setCatType('all');
+        if (catSize !== 'all') setCatSize('all');
+        if (catUnder75) setCatUnder75(false);
+        renderCatalog();
+      } else renderCatalog();
     });
     document.getElementById('catalog-reset-btn').addEventListener('click', () => {
       catSort = 'featured';
