@@ -1283,6 +1283,7 @@
 
     function setCatCat(cat) {
       catCat = cat;
+      if (cat !== 'all' && catShow === 'featured') setCatShow('all');
       catCatButtons.forEach(btn => {
         const active = btn.getAttribute('data-cat') === cat;
         btn.setAttribute('aria-pressed', String(active));
@@ -1339,6 +1340,7 @@
 
     function setCatType(type) {
       catType = type;
+      if (type !== 'all' && catShow === 'featured') setCatShow('all');
       renderTypeChips();
       renderCatalog();
     }
