@@ -86,6 +86,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
+    #featured, #catalog, #bundles, #flash-sale, #faq { scroll-margin-top: 90px; }
     :root {
       --bg-canvas: #faf7f2;
       --bg-surface: #ffffff;
@@ -286,7 +287,7 @@
           <!-- Live count & Sold-State Demo Control -->
           <div class="flex flex-wrap items-center gap-2.5">
             <span id="available-count" class="text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full bg-[#f2ece3] text-[#1a1918]">
-              13 items available
+              13 featured of 163 pieces
             </span>
           </div>
         </div>
@@ -345,6 +346,15 @@
           <p class="font-serif-display text-2xl font-bold text-[#1a1918] mb-2">No pieces match those filters.</p>
           <p class="text-sm text-[#57534e] mb-5">Try another size or view the full rack.</p>
           <button type="button" id="reset-filters-btn" class="btn-crimson px-6 py-2.5 text-sm font-semibold">Reset Filters</button>
+        </div>
+
+        <!-- Full Catalog Band -->
+        <div class="mt-10 rounded-2xl bg-[#1a1918] text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-serif-display text-2xl font-bold">163 pieces in the full catalog</p>
+            <p class="text-sm text-white/70 mt-1">Every single piece from the men's and women's pallets, with search and filters.</p>
+          </div>
+          <a href="#catalog" class="shrink-0 inline-block text-center px-6 py-2.5 rounded-full bg-[#b91c1c] text-white text-sm font-semibold hover:bg-[#991b1b] transition-colors">Browse all 163</a>
         </div>
 
       </div>
@@ -1057,7 +1067,7 @@
 
     function renderHeroes() {
       updateHeroCounts();
-      heroCountEl.textContent = `${HERO_ITEMS.length} items available`;
+      heroCountEl.textContent = `${HERO_ITEMS.length} featured of ${CATALOG_ITEMS.length} pieces`;
       const filtered = getFilteredHeroes();
       if (filtered.length === 0) {
         heroGridEl.innerHTML = '';
