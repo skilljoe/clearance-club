@@ -402,6 +402,15 @@
             <button type="button" data-show="all" aria-pressed="false" class="filter-cat-show-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918] transition-colors">All pieces</button>
           </div>
 
+          <button type="button" id="catalog-filters-toggle" aria-expanded="false" class="lg:hidden w-full flex items-center justify-between px-4 py-2.5 rounded-full bg-[#1a1918] text-white text-sm font-semibold">
+            <span>Filters</span>
+            <span class="flex items-center gap-2">
+              <span id="catalog-filters-active" class="hidden px-2 py-0.5 rounded-full bg-[#b91c1c] text-white text-xs font-semibold"></span>
+              <span aria-hidden="true">&#9662;</span>
+            </span>
+          </button>
+
+          <div id="catalog-filters-extra" class="hidden lg:block space-y-4">
           <div id="type-filter-row" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter catalog by item type">
             <span class="text-xs font-medium text-[#78716c] mr-1">Type:</span>
           </div>
@@ -413,11 +422,10 @@
               <button type="button" data-cat="Apparel" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Apparel (108)</button>
               <button type="button" data-cat="Activewear" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Activewear (2)</button>
               <button type="button" data-cat="Sleepwear" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Sleepwear (8)</button>
-              <button type="button" data-cat="Accessories" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Accessories (0)</button>
-              <button type="button" data-cat="Swimwear" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Swimwear (0)</button>
+
               <button type="button" data-cat="Holiday" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Holiday (1)</button>
               <button type="button" data-cat="Bags" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Bags (2)</button>
-              <button type="button" data-cat="Shoes" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Shoes (0)</button>
+
               <button type="button" data-cat="Kids" aria-pressed="false" class="filter-cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#b91c1c] transition-colors">Kids (1)</button>
           </div>
 
@@ -454,6 +462,7 @@
                 <option value="discount">Biggest Savings</option>
               </select>
             </div>
+          </div>
           </div>
         </div>
 
@@ -1260,6 +1269,7 @@
     function renderCatalog() {
       const filtered = getFilteredCatalog();
       catCountEl.textContent = `Showing ${filtered.length} of ${CATALOG_ITEMS.length} pieces`;
+      updateFiltersBadge();
       if (filtered.length === 0) {
         catGridEl.innerHTML = '';
         catNoMatchesEl.classList.remove('hidden');
@@ -1388,6 +1398,29 @@
     const FEATURED_COUNT = CATALOG_ITEMS.filter(i => FEATURED_KEYS.has(i.brand + '|' + i.name)).length;
     catShowButtons.forEach(btn => {
       btn.textContent = btn.getAttribute('data-show') === 'featured' ? `Featured (${FEATURED_COUNT})` : `All pieces (${CATALOG_ITEMS.length})`;
+    });
+
+    const filtersExtraEl = document.getElementById('catalog-filters-extra');
+    const filtersToggleBtn = document.getElementById('catalog-filters-toggle');
+    const filtersActiveEl = document.getElementById('catalog-filters-active');
+    function updateFiltersBadge() {
+      let n = 0;
+      if (catDept !== 'all') n++;
+      if (catType !== 'all') n++;
+      if (catCat !== 'all') n++;
+      if (catSize !== 'all') n++;
+      if (catUnder75) n++;
+      if (catQuery.trim()) n++;
+      if (n > 0) {
+        filtersActiveEl.textContent = String(n);
+        filtersActiveEl.classList.remove('hidden');
+      } else {
+        filtersActiveEl.classList.add('hidden');
+      }
+    }
+    filtersToggleBtn.addEventListener('click', () => {
+      const nowHidden = filtersExtraEl.classList.toggle('hidden');
+      filtersToggleBtn.setAttribute('aria-expanded', String(!nowHidden));
     });
 
     catDeptButtons.forEach(btn => btn.addEventListener('click', () => setCatDept(btn.getAttribute('data-dept'))));
