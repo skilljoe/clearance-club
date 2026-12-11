@@ -10,7 +10,7 @@
     (function () {
       try {
         var code = (new URLSearchParams(window.location.search).get('code') || '').trim().toUpperCase();
-        if (code === 'XMASGIFT' || window.localStorage.getItem('cc_unlocked') === 'xmasgift') {
+        if (code === 'GIFTCLUB' || window.localStorage.getItem('cc_unlocked') === 'giftclub') {
           document.documentElement.classList.add('cc-gate-preunlocked');
         }
       } catch (e) {}
@@ -1688,7 +1688,7 @@
     // STORE CONFIGURATION (EDIT PASSWORD & DELIVERY RULES HERE)
     // =========================================================
     const STORE_CONFIG = {
-      accessCode: 'xmasgift',       // Change this anytime to update the store password
+      accessCode: 'giftclub',       // Change this anytime to update the store password
       whatsappNumber: '16478035244',
       deliveryFee: 20,              // Flat GTA delivery fee under $200
       freeDeliveryMin: 200,         // Orders $200+ get free GTA delivery
