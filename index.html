@@ -2391,14 +2391,16 @@
     const vipResetBtn = document.getElementById('vip-reset-btn');
 
     /* Brevo email list ("Clearance Club" list #3, single opt-in, welcome automation active).
-       Email signups POST to the real Brevo form; phone signups keep the WhatsApp handoff. */
-    const BREVO_FORM_ACTION = 'https://394a5328.sibforms.com/serve/MUIFAH78k-BFdXxL9UzkvajSB_eVRe122BzEoENryshKjeggaIcItBg9h0TWJ44aFWhbv9JHvZnds14YVvNcJ2EenBxRgEWD0J6317wauPcCrV1a0Gz4sGXrCUAz2uiYX4jgYlsmZSWlAVC-mVVh8T5EyosT82lCJU0sKCei1_CO_P-9yBTr447puUfD4CxBcpIMT6kTPVl7B8h5Tg==';
+       Email signups POST to the real Brevo form; phone signups keep the WhatsApp handoff.
+       Must match Brevo's hosted form exactly: /v2/serve/ action, fields EMAIL +
+       email_address_check + locale only. The old /serve/ URL with html_type=simple
+       returned success but silently created no contact (proven Dec 11, 2026). */
+    const BREVO_FORM_ACTION = 'https://394a5328.sibforms.com/v2/serve/MUIFAH78k-BFdXxL9UzkvajSB_eVRe122BzEoENryshKjeggaIcItBg9h0TWJ44aFWhbv9JHvZnds14YVvNcJ2EenBxRgEWD0J6317wauPcCrV1a0Gz4sGXrCUAz2uiYX4jgYlsmZSWlAVC-mVVh8T5EyosT82lCJU0sKCei1_CO_P-9yBTr447puUfD4CxBcpIMT6kTPVl7B8h5Tg==';
     function subscribeToBrevo(email) {
       const body = new URLSearchParams();
       body.append('EMAIL', email);
       body.append('email_address_check', '');
       body.append('locale', 'en');
-      body.append('html_type', 'simple');
       return fetch(BREVO_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body });
     }
 
