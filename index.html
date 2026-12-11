@@ -32,7 +32,7 @@
         "description": "Toronto and Brampton members-only store selling brand-name winter overstock, up to 53% off retail.",
         "telephone": "+1-647-803-5244",
         "priceRange": "$10 - $199 CAD",
-        "paymentAccepted": "Cash, Interac e-Transfer, Credit Card",
+        "paymentAccepted": "Cash, Interac e-Transfer, Credit Card, Debit Card, Apple Pay, Google Pay, PayPal",
         "areaServed": ["Brampton", "Toronto", "Mississauga", "Greater Toronto Area"],
         "address": {
           "@type": "PostalAddress",
@@ -364,6 +364,60 @@
         border-width: 1px;
         border-color: var(--line-strong);
       }
+    }
+    /* Live SOLD state & payment trust strip */
+    .cc-card-sold .cc-card-media img {
+      opacity: 0.52;
+      filter: grayscale(65%);
+    }
+    .cc-badge-sold {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      border-radius: 9999px;
+      background-color: #1a1918;
+      color: #faf7f2;
+      box-shadow: 0 2px 6px rgba(26, 25, 24, 0.18);
+      pointer-events: none;
+    }
+    .cc-btn-sold {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      border-radius: 9999px;
+      background-color: #e7dfd5;
+      color: #78716c;
+      cursor: not-allowed;
+    }
+    .cc-pay-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      font-size: 11px;
+      color: #57534e;
+    }
+    .cc-pay-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: #faf7f2;
+      border: 1px solid #e7dfd5;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1a1918;
     }
   </style>
 </head>
@@ -1128,6 +1182,13 @@
         <p class="text-sm text-[#57534e]">
           Brand-name winter overstock.
         </p>
+        <div class="cc-pay-strip pt-1" aria-label="Accepted payment methods">
+          <span class="cc-pay-pill">Interac e-Transfer</span>
+          <span class="cc-pay-pill">Visa / MC / Amex</span>
+          <span class="cc-pay-pill">Apple Pay &amp; Google Pay</span>
+          <span class="cc-pay-pill">PayPal</span>
+          <span class="cc-pay-pill">Cash / Tap</span>
+        </div>
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7 text-sm font-medium text-[#1a1918]">
@@ -1191,6 +1252,12 @@
         <span id="bag-subtotal" class="font-serif-display text-xl font-bold text-[#1a1918]">$0</span>
       </div>
       <p class="text-[11px] text-[#78716c]">Brampton pickup (Free) or GTA delivery calculated at checkout.</p>
+      <div class="cc-pay-strip" aria-label="Accepted payment methods">
+        <span class="cc-pay-pill">e-Transfer</span>
+        <span class="cc-pay-pill">Card / Apple Pay</span>
+        <span class="cc-pay-pill">PayPal</span>
+        <span class="cc-pay-pill">Cash / Tap</span>
+      </div>
       <button
         id="open-checkout-btn"
         type="button"
@@ -1273,21 +1340,38 @@
 
         <!-- Payment Method -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-[#78716c] mb-2">Payment Method</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#78716c] mb-2">Preferred Payment Method</label>
           <div class="grid grid-cols-2 gap-2.5">
-            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
-              <input type="radio" name="co-payment" value="Interac e-Transfer" checked class="text-[#b91c1c] focus:ring-[#b91c1c]" />
-              <span class="text-xs sm:text-sm font-semibold text-[#1a1918]">Interac e-Transfer</span>
+            <label class="flex items-start gap-2 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="Interac e-Transfer" checked class="mt-0.5 text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span>
+                <span class="block text-xs sm:text-sm font-semibold text-[#1a1918]">Interac e-Transfer</span>
+                <span class="block text-[11px] text-[#78716c]">Autodeposit &bull; Instant</span>
+              </span>
             </label>
-            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
-              <input type="radio" name="co-payment" value="Cash on Delivery / Pickup" class="text-[#b91c1c] focus:ring-[#b91c1c]" />
-              <span class="text-xs sm:text-sm font-semibold text-[#1a1918]">Cash</span>
+            <label id="co-payment-card-option" class="flex items-start gap-2 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="Card / Apple Pay / Google Pay (Square link)" class="mt-0.5 text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span>
+                <span class="block text-xs sm:text-sm font-semibold text-[#1a1918]">Card / Apple Pay</span>
+                <span class="block text-[11px] text-[#78716c]">Square link &bull; Tap online</span>
+              </span>
             </label>
-            <label id="co-payment-card-option" class="flex items-center gap-2.5 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
-              <input type="radio" name="co-payment" value="Card - Square / PayPal" class="text-[#b91c1c] focus:ring-[#b91c1c]" />
-              <span class="text-xs sm:text-sm font-semibold text-[#1a1918]">Pay by card</span>
+            <label id="co-payment-paypal-option" class="flex items-start gap-2 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="PayPal" class="mt-0.5 text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span>
+                <span class="block text-xs sm:text-sm font-semibold text-[#1a1918]">PayPal</span>
+                <span class="block text-[11px] text-[#78716c]">Quick PayPal link</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-2 p-3 rounded-xl border border-[#e7dfd5] bg-[#faf7f2] cursor-pointer">
+              <input type="radio" name="co-payment" value="Cash / Tap (Debit or Credit) at Pickup" class="mt-0.5 text-[#b91c1c] focus:ring-[#b91c1c]" />
+              <span>
+                <span class="block text-xs sm:text-sm font-semibold text-[#1a1918]">Cash / Tap</span>
+                <span class="block text-[11px] text-[#78716c]">Debit, Credit or Cash</span>
+              </span>
             </label>
           </div>
+          <p class="text-[11px] text-[#78716c] mt-2">We&rsquo;ll confirm availability on WhatsApp right away and send your payment link (or take Tap / Cash in person).</p>
         </div>
 
         <!-- Order Notes -->
@@ -1575,7 +1659,9 @@
       accessCode: 'xmasgift',       // Change this anytime to update the store password
       whatsappNumber: '16478035244',
       deliveryFee: 20,              // Flat GTA delivery fee under $200
-      freeDeliveryMin: 200          // Orders $200+ get free GTA delivery
+      freeDeliveryMin: 200,         // Orders $200+ get free GTA delivery
+      liveInventorySheetId: '1NkXDtbnD82dQWfcEQKex4jz6auKLQAgPNs7yXn0alMk',
+      liveInventorySheetName: 'Inventory'
     };
 
     // Pay-by-card links - paste the Square and PayPal payment links here.
@@ -1727,23 +1813,32 @@
       return list;
     }
 
+    function isSold(it) {
+      return Boolean(it && (it.sold || (typeof it.qty === 'number' && it.qty <= 0)));
+    }
+
     function heroCardHtml(item) {
       const variants = heroVariants(item);
-      const sel = variants.find(v => v.id === item._selVariant) || variants[0] || item;
+      const sel = variants.find(v => v.id === item._selVariant)
+        || variants.find(v => !isSold(v))
+        || variants[0]
+        || item;
+      const sold = isSold(sel);
       const pct = getDiscountPct(sel.retail, sel.price);
       const waHref = buildWhatsAppUrl(sel);
       const sizePills = variants.length > 1
         ? `<div class="flex flex-wrap items-center gap-1.5 mt-3"><span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Size</span>${variants.map(v => {
             const active = v.id === sel.id;
-            return `<button type="button" data-hero-size="${item.id}" data-variant-id="${v.id}" aria-pressed="${active}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'}">${sizeShort(v)}</button>`;
+            const vSold = isSold(v);
+            return `<button type="button" data-hero-size="${item.id}" data-variant-id="${v.id}" aria-pressed="${active}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'} ${vSold ? 'line-through opacity-50' : ''}">${sizeShort(v)}</button>`;
           }).join('')}</div>` : '';
-      const heroMeta = [sel.size, sel.colour, sel.qty > 1 ? `${sel.qty} available` : null].filter(Boolean).join(' · ');
+      const heroMeta = [sel.size, sel.colour, !sold && sel.qty > 1 ? `${sel.qty} available` : null].filter(Boolean).join(' · ');
       return `
-        <article data-item-id="${item.id}" class="editorial-card overflow-hidden flex flex-col justify-between">
+        <article data-item-id="${item.id}" class="editorial-card overflow-hidden flex flex-col justify-between ${sold ? 'cc-card-sold' : ''}">
           <div>
             <div class="cc-card-media">
               ${viewMediaHtml(sel, sel.deptLabel + ' ' + sel.brand + ' ' + sel.name)}
-              ${pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : ''}
+              ${sold ? `<span class="cc-badge-sold">SOLD</span>` : (pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : '')}
             </div>
 
             <div class="cc-card-body">
@@ -1761,12 +1856,15 @@
           </div>
 
           <div class="cc-card-actions">
-            <button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" data-bag-max="${sel.qty || 1}" class="btn-crimson cc-btn-bag">
-              ${bagLabel(sel.id, sizeShort(sel))}
-            </button>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
-              Claim this
-            </a>
+            ${sold
+              ? `<button type="button" disabled class="cc-btn-sold">Sold out</button>`
+              : `<button type="button" data-add-bag data-bag-id="${sel.id}" data-bag-name="${escAttr(sel.brand + ' ' + sel.name)}" data-bag-sub="${escAttr([sel.size, sel.colour].filter(Boolean).join(' · '))}" data-bag-price="${sel.price}" data-bag-img="${pimg(sel)}" data-bag-max="${sel.qty || 1}" class="btn-crimson cc-btn-bag">
+                  ${bagLabel(sel.id, sizeShort(sel))}
+                </button>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
+                  Claim this
+                </a>`
+            }
           </div>
         </article>
       `;
@@ -1953,28 +2051,40 @@
     }
 
     function catalogCardHtml(g) {
-      const item = g.variants[g._sel] || g.variants[0];
+      let item = g.variants[g._sel] || g.variants[0];
+      if (!g._userPicked && isSold(item)) {
+        const availIdx = g.variants.findIndex(v => !isSold(v));
+        if (availIdx !== -1) {
+          g._sel = availIdx;
+          item = g.variants[availIdx];
+        }
+      }
+      const sold = isSold(item);
       const pct = getDiscountPct(item.retail, item.price);
       const waHref = buildWhatsAppUrl(item);
-      const meta = [item.size, item.colour, item.qty > 1 ? `${item.qty} available` : null]
+      const meta = [item.size, item.colour, !sold && item.qty > 1 ? `${item.qty} available` : null]
         .filter(Boolean).join(' · ');
       const media = viewsOf(item).length
         ? viewMediaHtml(item, item.deptLabel + ' ' + item.brand + ' ' + item.name)
         : `<div class="w-full aspect-[4/3] bg-[#f2ece3] rounded-xl flex items-center justify-center" aria-hidden="true"><span class="font-serif-display text-6xl font-bold text-[#b91c1c]/25">${item.initials}</span></div>`;
-      const pill = (label, active, attrs) => `<button type="button" ${attrs} aria-pressed="${active}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'}">${label}</button>`;
+      const pill = (label, active, attrs, struck) => `<button type="button" ${attrs} aria-pressed="${active}" class="px-3 py-1.5 min-h-[32px] rounded-full text-xs font-semibold transition-colors ${active ? 'bg-[#1a1918] text-white' : 'bg-[#faf7f2] text-[#1a1918] border border-[#e7dfd5] hover:border-[#1a1918]'} ${struck ? 'line-through opacity-50' : ''}">${label}</button>`;
       const sizePills = g.sizes.length > 1
         ? `<div class="flex flex-wrap items-center gap-1.5 mt-3"><span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Size</span>${g.sizes.map(sk => {
-            const v = g.variants.find(x => x.sizeKey === sk);
-            return pill(v.size.replace(/^Size /, ''), v.sizeKey === item.sizeKey, `data-pick-size="${sk}" data-group="${g.key}"`);
+            const v = g.variants.find(x => x.sizeKey === sk && x.colour === item.colour) || g.variants.find(x => x.sizeKey === sk);
+            const allSoldForSize = g.variants.filter(x => x.sizeKey === sk).every(isSold);
+            return pill(v.size.replace(/^Size /, ''), v.sizeKey === item.sizeKey, `data-pick-size="${sk}" data-group="${g.key}"`, allSoldForSize);
           }).join('')}</div>` : '';
       const colourPills = g.colours.length > 1
-        ? `<div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Colour</span>${g.colours.map(c => pill(c, c === item.colour, `data-pick-colour="${c}" data-group="${g.key}"`)).join('')}</div>` : '';
+        ? `<div class="flex flex-wrap items-center gap-1.5 mt-2"><span class="text-[11px] font-semibold text-[#78716c] mr-0.5">Colour</span>${g.colours.map(c => {
+            const allSoldForColour = g.variants.filter(x => x.colour === c).every(isSold);
+            return pill(c, c === item.colour, `data-pick-colour="${c}" data-group="${g.key}"`, allSoldForColour);
+          }).join('')}</div>` : '';
       return `
-        <article data-group-key="${g.key}" class="editorial-card overflow-hidden flex flex-col justify-between">
+        <article data-group-key="${g.key}" class="editorial-card overflow-hidden flex flex-col justify-between ${sold ? 'cc-card-sold' : ''}">
           <div>
             <div class="cc-card-media">
               ${media}
-              ${pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : ''}
+              ${sold ? `<span class="cc-badge-sold">SOLD</span>` : (pct > 0 ? `<span class="cc-badge-off">${pct}% off</span>` : '')}
             </div>
 
             <div class="cc-card-body">
@@ -1993,12 +2103,15 @@
           </div>
 
           <div class="cc-card-actions">
-            <button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" data-bag-max="${item.qty || 1}" class="btn-crimson cc-btn-bag">
-              ${bagLabel(item.id, sizeShort(item))}
-            </button>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
-              Claim this
-            </a>
+            ${sold
+              ? `<button type="button" disabled class="cc-btn-sold">Sold out</button>`
+              : `<button type="button" data-add-bag data-bag-id="${item.id}" data-bag-name="${escAttr(item.brand + ' ' + item.name)}" data-bag-sub="${escAttr([item.size, item.colour].filter(Boolean).join(' · '))}" data-bag-price="${item.price}" data-bag-img="${pimg(item)}" data-bag-max="${item.qty || 1}" class="btn-crimson cc-btn-bag">
+                  ${bagLabel(item.id, sizeShort(item))}
+                </button>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cc-btn-claim">
+                  Claim this
+                </a>`
+            }
           </div>
         </article>
       `;
@@ -2140,7 +2253,7 @@
         next = g.variants.find(v => v.colour === c && v.sizeKey === cur.sizeKey)
           || g.variants.find(v => v.colour === c);
       }
-      if (next) g._sel = g.variants.indexOf(next);
+      if (next) { g._sel = g.variants.indexOf(next); g._userPicked = true; }
       renderCatalog();
     });
 
@@ -2553,11 +2666,12 @@
       checkoutModal.classList.add('hidden');
     }
 
-    // Pay-by-card: the card option only appears once a payment link is set.
+    // Pay-by-card: each card option only appears once its payment link is set.
     (function initCardPayment() {
       const cardOpt = document.getElementById('co-payment-card-option');
-      if (!cardOpt) return;
-      if (!PAYMENT_LINKS.square && !PAYMENT_LINKS.paypal) cardOpt.classList.add('hidden');
+      const paypalOpt = document.getElementById('co-payment-paypal-option');
+      if (cardOpt && !PAYMENT_LINKS.square) cardOpt.classList.add('hidden');
+      if (paypalOpt && !PAYMENT_LINKS.paypal) paypalOpt.classList.add('hidden');
     })();
 
     openCheckoutBtn.addEventListener('click', openCheckout);
@@ -2608,7 +2722,7 @@
       // Pay-by-card step: only for card orders, only the links that are set.
       const payStep = document.getElementById('pay-by-card-step');
       if (payStep) {
-        const isCard = payment.indexOf('Card') === 0;
+        const isCard = payment.indexOf('Card') === 0 || payment === 'PayPal';
         payStep.classList.toggle('hidden', !isCard);
         if (isCard) {
           document.getElementById('pay-card-total').textContent = '$' + total;
@@ -2616,8 +2730,8 @@
           document.getElementById('pay-card-order').textContent = orderId;
           const sqBtn = document.getElementById('pay-square-btn');
           const ppBtn = document.getElementById('pay-paypal-btn');
-          sqBtn.classList.toggle('hidden', !PAYMENT_LINKS.square);
-          ppBtn.classList.toggle('hidden', !PAYMENT_LINKS.paypal);
+          sqBtn.classList.toggle('hidden', !(PAYMENT_LINKS.square && payment.indexOf('Card') === 0));
+          ppBtn.classList.toggle('hidden', !(PAYMENT_LINKS.paypal && payment === 'PayPal'));
           if (PAYMENT_LINKS.square) sqBtn.href = PAYMENT_LINKS.square;
           if (PAYMENT_LINKS.paypal) ppBtn.href = PAYMENT_LINKS.paypal;
         }
@@ -2858,6 +2972,72 @@
     updateCountdown();
     setInterval(updateCountdown, 30000);
 
+
+    /* ---------------- Live Google Sheet Inventory Sync ---------------- */
+    window.ccLiveStock = function(resp) {
+      try {
+        if (!resp || !resp.table || !Array.isArray(resp.table.rows)) return;
+        const map = Object.create(null);
+        resp.table.rows.forEach(r => {
+          const cells = r && r.c;
+          if (!cells || !cells[0] || !cells[0].v) return;
+          const id = String(cells[0].v).trim();
+          const priceVal = cells[6] && typeof cells[6].v === 'number' ? cells[6].v : null;
+          const qtyVal = cells[7] && typeof cells[7].v === 'number' ? Math.max(0, Math.floor(cells[7].v)) : null;
+          const statusVal = cells[8] && cells[8].v ? String(cells[8].v).trim().toUpperCase() : '';
+          map[id] = {
+            price: priceVal,
+            qty: qtyVal,
+            sold: statusVal === 'SOLD' || (qtyVal !== null && qtyVal <= 0)
+          };
+        });
+
+        let changed = false;
+        CATALOG_ITEMS.forEach(it => {
+          const live = map[it.id];
+          if (!live) return;
+          if (live.qty !== null && it.qty !== live.qty) { it.qty = live.qty; changed = true; }
+          if (Boolean(it.sold) !== live.sold) { it.sold = live.sold; changed = true; }
+          if (live.price !== null && live.price > 0 && it.price !== live.price) { it.price = live.price; changed = true; }
+        });
+        HERO_ITEMS.forEach(h => {
+          const live = map[h.id];
+          if (!live) return;
+          if (live.qty !== null && h.qty !== live.qty) { h.qty = live.qty; changed = true; }
+          if (Boolean(h.sold) !== live.sold) { h.sold = live.sold; changed = true; }
+          if (live.price !== null && live.price > 0 && h.price !== live.price) { h.price = live.price; changed = true; }
+        });
+
+        // Reconcile saved bag with live stock
+        let bagChanged = false;
+        for (let i = cart.length - 1; i >= 0; i--) {
+          const live = map[cart[i].id];
+          if (!live) continue;
+          if (live.sold || (live.qty !== null && live.qty <= 0)) {
+            cart.splice(i, 1);
+            bagChanged = true;
+          } else if (live.qty !== null) {
+            cart[i].maxQty = live.qty;
+            if (cart[i].qty > live.qty) { cart[i].qty = live.qty; bagChanged = true; }
+          }
+          if (live.price !== null && live.price > 0 && cart[i] && cart[i].price !== live.price) {
+            cart[i].price = live.price;
+            bagChanged = true;
+          }
+        }
+        if (bagChanged) { saveCart(); renderBag(); }
+        if (changed || bagChanged) { refreshGrids(); }
+      } catch (_) {}
+    };
+
+    function loadLiveInventory() {
+      if (!STORE_CONFIG.liveInventorySheetId) return;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://docs.google.com/spreadsheets/d/${STORE_CONFIG.liveInventorySheetId}/gviz/tq?tqx=responseHandler:ccLiveStock&sheet=${encodeURIComponent(STORE_CONFIG.liveInventorySheetName || 'Inventory')}&t=${Date.now()}`;
+      document.head.appendChild(s);
+    }
+    loadLiveInventory();
   </script>
 </body>
 </html>
