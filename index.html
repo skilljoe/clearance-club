@@ -2359,6 +2359,18 @@
     const vipWaHandoff = document.getElementById('vip-wa-handoff');
     const vipResetBtn = document.getElementById('vip-reset-btn');
 
+    /* Brevo email list ("Clearance Club" list #3, single opt-in, welcome automation active).
+       Email signups POST to the real Brevo form; phone signups keep the WhatsApp handoff. */
+    const BREVO_FORM_ACTION = 'https://394a5328.sibforms.com/serve/MUIFAH78k-BFdXxL9UzkvajSB_eVRe122BzEoENryshKjeggaIcItBg9h0TWJ44aFWhbv9JHvZnds14YVvNcJ2EenBxRgEWD0J6317wauPcCrV1a0Gz4sGXrCUAz2uiYX4jgYlsmZSWlAVC-mVVh8T5EyosT82lCJU0sKCei1_CO_P-9yBTr447puUfD4CxBcpIMT6kTPVl7B8h5Tg==';
+    function subscribeToBrevo(email) {
+      const body = new URLSearchParams();
+      body.append('EMAIL', email);
+      body.append('email_address_check', '');
+      body.append('locale', 'en');
+      body.append('html_type', 'simple');
+      return fetch(BREVO_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body });
+    }
+
     vipForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const dept = document.getElementById('vip-dept').value;
@@ -2366,13 +2378,25 @@
       const contact = document.getElementById('vip-contact').value.trim();
       if (!contact) return;
 
-      vipSummary.textContent = `Noted for ${dept} (${size}) via ${contact}. Tap below to lock in early WhatsApp alerts.`;
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
       const waMsg = `Hi The Clearance Club! Please add me to the VIP Drop & Shoppers World Brampton alert list. Shopping for: ${dept}, ${size}. Contact: ${contact}`;
       vipWaHandoff.href = `https://wa.me/16478035244?text=${encodeURIComponent(waMsg)}`;
 
       vipForm.classList.add('hidden');
       vipConf.classList.remove('hidden');
-      showToast('Added to the VIP drop list.');
+
+      if (isEmail) {
+        vipSummary.textContent = `You're in. Drop alerts for ${dept} (${size}) are headed to ${contact}. Watch your inbox for a welcome email. Want WhatsApp alerts too? Tap below.`;
+        subscribeToBrevo(contact)
+          .then(() => showToast("You're in. Check your inbox."))
+          .catch(() => {
+            vipSummary.textContent = `We could not add ${contact} just now. Tap below to join on WhatsApp instead, or try again in a minute.`;
+            showToast('Signup did not go through. Try WhatsApp below.');
+          });
+      } else {
+        vipSummary.textContent = `Noted for ${dept} (${size}) via ${contact}. One more tap below locks in your WhatsApp alerts.`;
+        showToast('Almost there. Confirm on WhatsApp.');
+      }
     });
 
     vipResetBtn.addEventListener('click', () => {
@@ -3056,6 +3080,17 @@
     }
     loadLiveInventory();
   </script>
+    <!-- Brevo Conversations chat widget (free plan, ID 6b1c176a9a9e1f8abe0515b3) -->
+    <script>
+    (function(d, w, c) {
+        w.BrevoConversationsID = '6b1c176a9a9e1f8abe0515b3';
+        w[c] = w[c] || function() { (w[c].q = w[c].q || []).push(arguments); };
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://conversations-widget.brevo.com/brevo-conversations.js';
+        if (d.head) d.head.appendChild(s);
+    })(document, window, 'BrevoConversations');
+    </script>
 </body>
 </html>
 <!-- deploy-kick 2026-12-10T12:19 search-fix -->
