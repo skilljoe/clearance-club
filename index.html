@@ -3,6 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    /* Hide the password gate before first paint when arriving via the
+       auto-unlock link (or already unlocked), so there is no blur flash.
+       Keep the code here in sync with STORE_CONFIG.accessCode below. */
+    (function () {
+      try {
+        var code = (new URLSearchParams(window.location.search).get('code') || '').trim().toUpperCase();
+        if (code === 'XMASGIFT' || window.localStorage.getItem('cc_unlocked') === 'xmasgift') {
+          document.documentElement.classList.add('cc-gate-preunlocked');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>The Clearance Club — Members-Only Brand-Name Overstock | Brampton &amp; GTA</title>
   <meta name="description" content="Members-only store for brand-name winter overstock, 40–70% off retail. Add to your bag and check out for Brampton pickup or GTA delivery, $20 flat, free over $200." />
   <meta name="keywords" content="Toronto winter jacket shop, Brampton clearance shop, The North Face Nuptse deal Toronto, Barbour jacket Brampton, GTA winter overstock, Shoppers World Brampton, The Clearance Club" />
@@ -193,8 +206,26 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
+    /* Members-only gate: the storefront shows through as a blurred teaser
+       behind the sharp password card. The shell filter below is a fallback
+       for browsers without backdrop-filter, so prices stay illegible. */
+    #password-gate {
+      background: rgba(250, 247, 242, 0.28);
+      -webkit-backdrop-filter: blur(14px) saturate(1.05);
+      backdrop-filter: blur(14px) saturate(1.05);
+      overscroll-behavior: contain;
+    }
+    html.cc-gate-preunlocked #password-gate {
+      display: none !important;
+    }
+    body.cc-gate-locked {
+      overflow: hidden;
+    }
+    html.cc-gate-preunlocked body.cc-gate-locked {
+      overflow: visible;
+    }
     .gate-blur {
-      filter: blur(8px);
+      filter: blur(10px);
       pointer-events: none;
       user-select: none;
     }
@@ -421,12 +452,12 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-red-800 selection:text-white">
+<body class="antialiased selection:bg-red-800 selection:text-white cc-gate-locked">
 
   <!-- =========================================================
        MEMBERS-ONLY PASSWORD GATE
        ========================================================= -->
-  <div id="password-gate" class="fixed inset-0 z-50 bg-[#faf7f2]/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div id="password-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-md bg-white border border-[#e7dfd5] rounded-3xl p-7 sm:p-9 shadow-[0_24px_60px_rgba(26,25,24,0.12)] text-center">
       <div class="flex justify-center mb-5">
         <img src="images/badge_red.png" alt="The Clearance Club" class="w-16 h-16 rounded-full object-contain shadow-md" />
@@ -2430,6 +2461,8 @@
     function unlockStore(persist = true) {
       gateEl.classList.add('hidden');
       shellEl.classList.remove('gate-blur');
+      shellEl.inert = false;
+      document.body.classList.remove('cc-gate-locked');
       if (persist) {
         try { localStorage.setItem('cc_unlocked', STORE_CONFIG.accessCode); } catch (e) {}
       }
@@ -2439,8 +2472,11 @@
       try { localStorage.removeItem('cc_unlocked'); } catch (e) {}
       gateInput.value = '';
       gateError.classList.add('hidden');
+      document.documentElement.classList.remove('cc-gate-preunlocked');
+      document.body.classList.add('cc-gate-locked');
       gateEl.classList.remove('hidden');
       shellEl.classList.add('gate-blur');
+      shellEl.inert = true;
       setTimeout(() => gateInput.focus(), 50);
     }
 
@@ -2453,7 +2489,10 @@
       if (urlCode === STORE_CONFIG.accessCode.toUpperCase() || saved === STORE_CONFIG.accessCode) {
         unlockStore(true);
       } else {
+        document.documentElement.classList.remove('cc-gate-preunlocked');
+        document.body.classList.add('cc-gate-locked');
         shellEl.classList.add('gate-blur');
+        shellEl.inert = true;
         gateEl.classList.remove('hidden');
       }
     }
